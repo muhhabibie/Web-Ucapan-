@@ -478,8 +478,7 @@
       100% { transform: scale(1.000) translateY(0); opacity: 1; }
     }
     .slide-enter {
-      animation: slideEnter 0.55s cubic-bezier(0.34, 1.35, 0.64, 1) both,
-                 breatheZoom 5.5s ease-in-out 0.55s infinite alternate !important;
+      animation: slideEnter 0.55s cubic-bezier(0.34, 1.35, 0.64, 1) both !important;
     }
 
     .slide-title {
@@ -488,14 +487,15 @@
       letter-spacing: 0.3px;
       color: #ffffff;
       min-height: 38px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: block;
+      text-align: center;
+      margin: 0 auto 6px;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
       text-shadow:
         0 2px 10px rgba(0,0,0,0.85),
         0 4px 22px rgba(0,0,0,0.7),
         0 0 35px rgba(255, 77, 109, 0.35);
-      margin-bottom: 6px;
     }
 
     .slide-text {
@@ -505,9 +505,11 @@
       letter-spacing: 0.15px;
       color: #ffffff;
       min-height: 52px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: block;
+      text-align: center;
+      margin: 0 auto;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
       text-shadow:
         0 2px 8px rgba(0,0,0,0.85),
         0 4px 18px rgba(0,0,0,0.65);
@@ -550,6 +552,8 @@
       font-size: 1.05em;
       display: inline-block;
       margin-left: 2px;
+      animation: cursorBlink 0.65s ease-in-out infinite alternate;
+      will-change: opacity, transform;
     }
     @keyframes arrowBob {
       0%   { transform: translateX(0); opacity: 0.7; }
@@ -2474,7 +2478,7 @@
       }
     };
 
-    function typeRomanticString(element, text, baseSpeed = 40, onComplete) {
+    function typeRomanticString(element, text, baseSpeed = 26, onComplete) {
       if (!element) {
         if (typeof onComplete === "function") onComplete();
         return;
@@ -2483,6 +2487,11 @@
       TypingController.isTyping = true;
       element.innerHTML = "";
 
+      // Gunakan single container dan single text node agar TIDAK terjadi layout thrashing / sub-pixel jitter
+      const textContainer = document.createElement("span");
+      textContainer.className = "typing-stream";
+      element.appendChild(textContainer);
+
       const cursorSpan = document.createElement("span");
       cursorSpan.className = "ti-cursor";
       cursorSpan.textContent = "|";
@@ -2490,18 +2499,35 @@
 
       const chars = Array.from(text);
       let charIdx = 0;
+      let buffer = "";
 
       function nextChar() {
         if (charIdx < chars.length) {
           const char = chars[charIdx];
           charIdx++;
+
           if (char === "\n") {
-            cursorSpan.insertAdjacentHTML("beforebegin", "<br>");
+            buffer += "<br>";
           } else {
-            cursorSpan.insertAdjacentText("beforebegin", char);
+            // Escape HTML characters safely
+            if (char === "<") buffer += "&lt;";
+            else if (char === ">") buffer += "&gt;";
+            else if (char === "&") buffer += "&amp;";
+            else buffer += char;
+          }
+          textContainer.innerHTML = buffer;
+
+          // Hitung jeda ritmik alami: huruf biasa mengalir halus, jeda manis di tanda baca
+          let charDelay = baseSpeed;
+          if (char === "," || char === "—" || char === "-") {
+            charDelay = Math.round(baseSpeed * 2.2);
+          } else if (char === "." || char === "!" || char === "?") {
+            charDelay = Math.round(baseSpeed * 2.8);
+          } else if (char === " ") {
+            charDelay = Math.round(baseSpeed * 1.15);
           }
 
-          const delay = Math.max(6, Math.floor(baseSpeed / TypingController.speedMultiplier));
+          const delay = Math.max(5, Math.floor(charDelay / TypingController.speedMultiplier));
           TypingController.currentTimer = setTimeout(nextChar, delay);
         } else {
           cursorSpan.remove();
