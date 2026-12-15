@@ -1096,82 +1096,92 @@
 
     /* ─── 3D Orbit Controls (Mouse & Touch Drag / Zoom) ─── */
     _bindOrbit() {
+      const targetEl = this.el || this.box;
+      targetEl.style.touchAction = 'none';
       this.box.style.touchAction = 'none';
       if (this.ren && this.ren.domElement) {
         this.ren.domElement.style.touchAction = 'none';
+        this.ren.domElement.style.userSelect = 'none';
+        this.ren.domElement.style.webkitUserSelect = 'none';
       }
 
-      let activePointerId = null;
       let pinchDist0 = null;
+      let touchX = 0;
+      let touchY = 0;
+      let isTouchDragging = false;
+      let lastTouchEndTime = 0;
+
+      const isInteractiveTarget = (target) =>
+        Boolean(target && target.closest && target.closest('button, a, .rose-header-bar, .rose-romantic-card'));
 
       const hideHintOnce = () => {
         if (!this.interacted) {
           this.interacted = true;
+          const hint = document.getElementById('roseDragHint');
+          if (hint) {
+            hint.style.transition = 'opacity 0.4s ease';
+            hint.style.opacity = '0';
+          }
         }
       };
 
-      const down = (e) => {
-        if (e.target.closest('button, a, .rose-header-bar, .rose-romantic-card')) return;
-        if (activePointerId !== null && activePointerId !== e.pointerId) return;
-        activePointerId = e.pointerId;
+      // Mouse Orbit (Desktop)
+      const onMouseDown = (e) => {
+        if (Date.now() - lastTouchEndTime < 600) return;
+        if (isInteractiveTarget(e.target)) return;
+        e.stopPropagation();
         this.dragging = true;
         this.ptrX = e.clientX;
         this.ptrY = e.clientY;
-        if (this.box.setPointerCapture && e.pointerId != null) {
-          try { this.box.setPointerCapture(e.pointerId); } catch (_) {}
-        }
       };
 
-      const move = (e) => {
-        if (!this.dragging || pinchDist0 !== null) return;
-        if (activePointerId !== null && e.pointerId !== activePointerId) return;
-        const sens = e.pointerType === 'touch' ? 0.011 : 0.007;
-        const sensY = e.pointerType === 'touch' ? 0.008 : 0.005;
-        this.orbitY += (e.clientX - this.ptrX) * sens;
-        this.orbitX += (e.clientY - this.ptrY) * sensY;
-        this.orbitX = Math.max(-0.25, Math.min(0.85, this.orbitX));
+      const onMouseMove = (e) => {
+        if (!this.dragging || isTouchDragging) return;
+        this.orbitY += (e.clientX - this.ptrX) * 0.007;
+        this.orbitX = E.clamp(this.orbitX + (e.clientY - this.ptrY) * 0.005, -0.25, 0.85);
         this.ptrX = e.clientX;
         this.ptrY = e.clientY;
         hideHintOnce();
       };
 
-      const up = (e) => {
-        if (activePointerId !== null && e.pointerId !== undefined && e.pointerId !== activePointerId) return;
-        activePointerId = null;
+      const onMouseUp = () => {
         this.dragging = false;
       };
 
-      this.box.addEventListener('pointerdown', down, { passive: true });
-      window.addEventListener('pointermove', move, { passive: true });
-      window.addEventListener('pointerup', up, { passive: true });
-      window.addEventListener('pointercancel', up, { passive: true });
+      targetEl.addEventListener('mousedown', onMouseDown);
+      window.addEventListener('mousemove', onMouseMove);
+      window.addEventListener('mouseup', onMouseUp);
 
-      // Wheel Zoom
-      this.box.addEventListener('wheel', (e) => {
+      // Wheel Zoom (Desktop)
+      targetEl.addEventListener('wheel', (e) => {
+        if (isInteractiveTarget(e.target)) return;
         e.preventDefault();
+        e.stopPropagation();
         this.zoomTarget = E.clamp(this.zoomTarget + e.deltaY * 0.003, 3.4, 6.4);
       }, { passive: false });
 
-      // Mobile Touch: 1-finger drag + 2-finger pinch zoom (prevents browser scroll/overscroll hijack)
-      let touchX = 0;
-      let touchY = 0;
-      this.box.addEventListener('touchstart', (e) => {
-        if (e.target.closest('button, a, .rose-romantic-card')) return;
+      // Mobile Touch: 1-finger drag + 2-finger pinch zoom (works reliably on iOS, Android & DevTools mobile mode)
+      const onTouchStart = (e) => {
+        if (isInteractiveTarget(e.target)) return;
+        e.stopPropagation();
+        if (e.cancelable) e.preventDefault();
         if (e.touches.length === 1) {
           pinchDist0 = null;
+          isTouchDragging = true;
           touchX = e.touches[0].clientX;
           touchY = e.touches[0].clientY;
-        } else if (e.touches.length === 2) {
-          this.dragging = false;
+        } else if (e.touches.length >= 2) {
+          isTouchDragging = false;
           pinchDist0 = Math.hypot(
             e.touches[0].clientX - e.touches[1].clientX,
             e.touches[0].clientY - e.touches[1].clientY
           );
         }
-      }, { passive: false });
+      };
 
-      this.box.addEventListener('touchmove', (e) => {
-        if (e.target.closest('button, a, .rose-romantic-card')) return;
+      const onTouchMove = (e) => {
+        if (isInteractiveTarget(e.target)) return;
+        e.stopPropagation();
         if (e.cancelable) e.preventDefault();
         if (e.touches.length === 2 && pinchDist0) {
           const d = Math.hypot(
@@ -1180,21 +1190,35 @@
           );
           this.zoomTarget = E.clamp(this.zoomTarget + (pinchDist0 - d) * 0.008, 3.4, 6.4);
           pinchDist0 = d;
-        } else if (e.touches.length === 1 && pinchDist0 === null && !window.PointerEvent) {
+        } else if (e.touches.length === 1 && isTouchDragging) {
           const cx = e.touches[0].clientX;
           const cy = e.touches[0].clientY;
-          this.orbitY += (cx - touchX) * 0.011;
-          this.orbitX = Math.max(-0.25, Math.min(0.85, this.orbitX + (cy - touchY) * 0.008));
+          this.orbitY += (cx - touchX) * 0.012;
+          this.orbitX = E.clamp(this.orbitX + (cy - touchY) * 0.009, -0.25, 0.85);
           touchX = cx;
           touchY = cy;
           hideHintOnce();
         }
-      }, { passive: false });
+      };
 
-      this.box.addEventListener('touchend', () => {
-        pinchDist0 = null;
-        this.dragging = false;
-      }, { passive: true });
+      const onTouchEnd = (e) => {
+        lastTouchEndTime = Date.now();
+        if (!isInteractiveTarget(e.target)) e.stopPropagation();
+        if (e.touches && e.touches.length === 1) {
+          pinchDist0 = null;
+          isTouchDragging = true;
+          touchX = e.touches[0].clientX;
+          touchY = e.touches[0].clientY;
+        } else if (!e.touches || e.touches.length === 0) {
+          pinchDist0 = null;
+          isTouchDragging = false;
+        }
+      };
+
+      targetEl.addEventListener('touchstart', onTouchStart, { passive: false });
+      targetEl.addEventListener('touchmove', onTouchMove, { passive: false });
+      targetEl.addEventListener('touchend', onTouchEnd, { passive: true });
+      targetEl.addEventListener('touchcancel', onTouchEnd, { passive: true });
     }
 
     _render() {
@@ -1219,6 +1243,7 @@
     }
 
     _startLoop() {
+      this._stopLoop();
       const loop = () => {
         if (this.el && this.el.style.display !== 'none') {
           this._render();
@@ -1251,6 +1276,10 @@
       this.tl = 0;
       this.playing = true;
       this.done = false;
+      this.interacted = false;
+
+      const hint = document.getElementById('roseDragHint');
+      if (hint) hint.style.opacity = '';
 
       const card = document.getElementById('roseRomanticCard');
       if (card) card.classList.remove('show');

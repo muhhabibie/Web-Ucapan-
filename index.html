@@ -1,1 +1,4281 @@
- 
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset='UTF-8'/>
+  <meta content='width=device-width, initial-scale=1, user-scalable=no, minimum-scale=1, maximum-scale=1, viewport-fit=cover' name='viewport'/>
+  <meta content='IE=edge' http-equiv='X-UA-Compatible'/>
+  <title>Happy Birthday Livi 22th!</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.0.19/dist/sweetalert2.all.min.js"></script>
+  <script src="https://unpkg.com/typeit@8.7.0/dist/index.umd.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,700;0,800;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@600;700&display=swap');
+
+    :root {
+      --font-main: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'Courier Prime', monospace;
+      --pink:       #ff4d6d;
+      --pink-light: #ff8fa3;
+      --pink-pale:  #ffccd5;
+      --red-deep:   #a4133c;
+      --dark:       #0b090a;
+      --card-bg:    rgba(16, 11, 20, 0.88);
+      --card-border: rgba(255, 182, 193, 0.35);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0; padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    ::-webkit-scrollbar { display: none; width: 0; height: 0; }
+
+    html, body {
+      width: 100vw;
+      height: 100vh; height: 100dvh;
+      min-height: -webkit-fill-available;
+      background: var(--dark);
+      font-family: var(--font-main);
+      -webkit-user-select: none; user-select: none;
+      overflow: hidden;
+      scrollbar-width: none;
+    }
+
+    a { text-decoration: none; }
+
+    /* ── Wallpaper & Overlay ── */
+    #bodyblur {
+      position: fixed; inset: 0;
+      z-index: 0;
+    }
+
+    #wallpaper {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      filter: brightness(0.82) contrast(1.05) saturate(1.05);
+      animation: wallZoom 14s ease-in-out infinite alternate;
+      transform-origin: center center;
+    }
+
+    @keyframes wallZoom {
+      0%   { transform: scale(1.04) translateY(0px); }
+      35%  { transform: scale(1.10) translateY(-6px); }
+      65%  { transform: scale(1.08) translateY(-3px); }
+      100% { transform: scale(1.14) translateY(-8px); }
+    }
+
+    #bgVignette {
+      position: fixed; inset: 0;
+      background: radial-gradient(ellipse at center, transparent 30%, rgba(0,0,0,0.6) 100%);
+      z-index: 1;
+    }
+
+
+    /* ── Loading Overlay ── */
+    .overlay {
+      position: fixed; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      z-index: 200;
+      background: var(--dark);
+      transition: opacity 0.5s ease;
+    }
+
+    .loading-dot {
+      display: flex; gap: 7px;
+    }
+
+    .loading-dot span {
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      background: var(--pink-pale);
+      animation: dotPulse 1.2s ease-in-out infinite;
+    }
+
+    .loading-dot span:nth-child(2) { animation-delay: .18s; }
+    .loading-dot span:nth-child(3) { animation-delay: .36s; }
+
+    @keyframes dotPulse {
+      0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+      40%            { transform: scale(1);   opacity: 1; }
+    }
+
+    /* ── Intro Button ── */
+    #introContainer {
+      position: fixed;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: min(92vw, 440px);
+      display: flex; flex-direction: column;
+      align-items: center; gap: 14px;
+      z-index: 20;
+      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .pulse-ring {
+      position: absolute;
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 77, 109, 0.5);
+      animation: ringPulse 2s ease-out infinite;
+    }
+
+    .pulse-ring:nth-child(2) { animation-delay: .6s; }
+
+    @keyframes ringPulse {
+      0%   { transform: scale(0.85); opacity: 0.8; }
+      100% { transform: scale(1.6);  opacity: 0; }
+    }
+
+    #loveIn {
+      position: relative;
+      animation: heartPulse .85s ease-in-out infinite alternate;
+      cursor: pointer;
+      width: 68px; height: 68px;
+    }
+
+    @keyframes heartPulse {
+      0%   { transform: scale(1.0); }
+      100% { transform: scale(1.12); }
+    }
+
+    .lovein-btn {
+      width: 68px; height: 68px;
+      background: linear-gradient(135deg, #ff4d6d, #ff758f);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 28px rgba(255, 77, 109, 0.6), 0 8px 20px rgba(0,0,0,0.4);
+    }
+
+    .lovein-btn svg { stroke: #fff; stroke-width: 2; fill: none; width: 30px; height: 30px; }
+
+    #introHeader {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(28px, 8vw, 46px);
+      font-weight: 700;
+      color: #ffffff;
+      text-align: center;
+      line-height: 1.2;
+      letter-spacing: 0.4px;
+      text-shadow:
+        0 2px 12px rgba(0, 0, 0, 0.75),
+        0 0 24px rgba(255, 77, 109, 0.75),
+        0 0 45px rgba(255, 143, 163, 0.45);
+      margin-bottom: 4px;
+      animation: headerFloat 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes headerFloat {
+      0%   { transform: translateY(0); }
+      100% { transform: translateY(-4px); }
+    }
+
+    .lovein-wrap {
+      position: relative;
+      width: 80px;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #introLabel {
+      font-size: 13px; font-weight: 700;
+      color: var(--pink-pale);
+      letter-spacing: 0.3px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+      text-align: center;
+    }
+
+
+    /* ── Passcode Screen ── */
+    #passcodeScreen {
+      position: fixed; inset: 0;
+      display: none; opacity: 0;
+      flex-direction: column;
+      align-items: center; justify-content: center;
+      z-index: 50;
+      transition: opacity 0.5s ease;
+    }
+
+    .pc-card {
+      width: min(88vw, 320px);
+      background: transparent !important;
+      border: none !important;
+      border-radius: 0 !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      box-shadow: none !important;
+      padding: 10px 12px;
+      display: flex; flex-direction: column;
+      align-items: center; gap: 14px;
+      animation: pcCardEnter 0.55s cubic-bezier(0.34, 1.3, 0.64, 1) both;
+    }
+
+    @keyframes pcCardEnter {
+      0%   { transform: scale(0.85); opacity: 0; }
+      70%  { transform: scale(1.03); opacity: 1; }
+      100% { transform: scale(1.00); opacity: 1; }
+    }
+
+    .pc-title {
+      font-size: clamp(17px, 5vw, 21px);
+      font-weight: 800;
+      color: #fff; text-align: center; line-height: 1.35;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.85), 0 0 22px rgba(255,77,109,0.45);
+    }
+
+    .pc-question {
+      font-size: clamp(12px, 3.4vw, 14px);
+      font-weight: 600;
+      color: #ffffff; text-align: center; line-height: 1.5;
+      background: transparent !important;
+      border: none !important;
+      padding: 0;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.85), 0 4px 16px rgba(0,0,0,0.6);
+    }
+
+    .pc-dots { display: flex; gap: 14px; align-items: center; margin: 4px 0; }
+
+    .pc-dot {
+      width: 44px; height: 44px; border-radius: 50%;
+      border: 1.5px solid rgba(255,255,255,0.35);
+      background: rgba(20, 10, 25, 0.45);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; font-weight: 800;
+      color: #fff;
+      font-family: var(--font-main);
+      text-shadow: 0 2px 6px rgba(0,0,0,0.8);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.15);
+      transition: all 0.25s cubic-bezier(0.34,1.3,0.64,1);
+    }
+    .pc-dot.filled {
+      background: linear-gradient(135deg,rgba(255,77,109,0.75),rgba(255,143,163,0.65));
+      border-color: #fff;
+      box-shadow: 0 0 18px rgba(255,77,109,0.6);
+      color: #fff;
+      animation: dotPop 0.25s cubic-bezier(0.34, 1.4, 0.64, 1) forwards;
+    }
+
+    @keyframes dotPop {
+      0%   { transform: scale(0.7); }
+      65%  { transform: scale(1.18); }
+      100% { transform: scale(1.06); }
+    }
+
+    .pc-pad {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 14px;
+      width: 100%;
+    }
+
+    .pc-key {
+      width: 100%; aspect-ratio: 1;
+      border-radius: 50%;
+      border: none;
+      background: rgba(20, 10, 25, 0.55);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #fff;
+      font-family: var(--font-main);
+      font-size: clamp(19px,5.2vw,23px); font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.15s ease;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.15);
+      text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+      -webkit-user-select: none; user-select: none;
+    }
+    .pc-key:active, .pc-key.pressed {
+      transform: scale(0.85);
+      background: rgba(255,77,109,0.75);
+      box-shadow: 0 2px 10px rgba(255,77,109,0.6);
+    }
+    .pc-key.key-action {
+      background: rgba(20, 10, 25, 0.4);
+      font-size: clamp(14px,3.8vw,17px);
+      color: var(--pink-pale);
+    }
+    .pc-key.key-action:active, .pc-key.key-action.pressed {
+      background: rgba(255,77,109,0.5);
+    }
+
+    .pc-open-btn {
+      width: 75%; height: 50px; border-radius: 50px; border: none;
+      background: linear-gradient(135deg,#ff4d6d,#ff8fa3);
+      color: #fff; font-family: var(--font-main);
+      font-size: 15px; font-weight: 800; letter-spacing: 2px;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(255,77,109,0.55), inset 0 1px 0 rgba(255,255,255,0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .pc-open-btn:active { transform: scale(0.95); box-shadow: 0 4px 12px rgba(255,77,109,0.4); }
+    .pc-open-btn:disabled {
+      background: rgba(20, 10, 25, 0.4); box-shadow: none;
+      color: rgba(255,255,255,0.3); cursor: not-allowed;
+    }
+
+    @keyframes pcShake {
+      0%,100% { transform: translateX(0); }
+      15%      { transform: translateX(-10px); }
+      30%      { transform: translateX(10px); }
+      45%      { transform: translateX(-8px); }
+      60%      { transform: translateX(8px); }
+      75%      { transform: translateX(-5px); }
+      90%      { transform: translateX(5px); }
+    }
+    .pc-shake { animation: pcShake 0.5s ease; }
+
+    .pc-error {
+      font-size: 11px; font-weight: 700; color: var(--pink);
+      text-align: center; min-height: 14px;
+      opacity: 0; transform: translateY(-4px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .pc-error.show { opacity: 1; transform: translateY(0); }
+
+    /* ── Main Content ── */
+    #Content {
+      position: relative;
+      display: none; opacity: 0;
+      width: 100%; height: 100dvh;
+      z-index: 10;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(8px, 1.8vh, 16px);
+      padding: 
+        max(env(safe-area-inset-top, 0px), 14px)
+        16px
+        max(env(safe-area-inset-bottom, 0px), 18px);
+      transition: opacity 0.6s ease;
+    }
+
+    /* ── Sticker & Interactive Mascot ── */
+    .sticker-wrap {
+      position: relative;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .bear-bubble {
+      position: absolute;
+      top: -36px;
+      left: 50%;
+      transform: translateX(-50%) scale(0);
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #720026;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      padding: 5px 12px;
+      border-radius: 20px;
+      border: 1.5px solid #ffccd5;
+      box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.25),
+        0 0 14px rgba(255, 77, 109, 0.35);
+      pointer-events: none;
+      z-index: 50;
+      transition: transform 0.35s cubic-bezier(0.34, 1.45, 0.64, 1), opacity 0.3s ease;
+      opacity: 0;
+    }
+    .bear-bubble::after {
+      content:"";
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-top: 6px solid rgba(255, 255, 255, 0.95);
+    }
+    .bear-bubble.show {
+      transform: translateX(-50%) scale(1);
+      opacity: 1;
+    }
+
+    .bear-tap-hint {
+      margin-top: 4px;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.9);
+      text-shadow: 0 1px 4px rgba(0,0,0,0.7);
+      letter-spacing: 0.4px;
+      transition: opacity 0.4s ease;
+      animation: hintPulse 1.8s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+    @keyframes hintPulse {
+      0%   { opacity: 0.55; transform: translateY(0); }
+      100% { opacity: 1;    transform: translateY(2px); }
+    }
+
+    .sticker-jiggle {
+      animation: jiggleAnim 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both !important;
+    }
+    @keyframes jiggleAnim {
+      0%   { transform: scale(1) rotate(0deg); }
+      20%  { transform: scale(1.18) rotate(-10deg); }
+      40%  { transform: scale(1.15) rotate(10deg); }
+      60%  { transform: scale(1.1) rotate(-6deg); }
+      80%  { transform: scale(1.05) rotate(4deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    .sticker-wrap img {
+      display: none;
+      width:  clamp(66px, 18vw, 82px);
+      height: clamp(66px, 18vw, 82px);
+      border-radius: 50%;
+      border: 2.5px solid rgba(255,255,255,0.95);
+      padding: 5px;
+      background: rgba(255,255,255,0.92);
+      box-shadow:
+        0 6px 22px rgba(255, 182, 193, 0.5),
+        0 0 0 4px rgba(255, 77, 109, 0.12);
+      object-fit: contain;
+      animation: stickerBounce 1.4s ease-in-out infinite alternate;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    @keyframes stickerBounce {
+      0%   { transform: translateY(0) scale(1); }
+      100% { transform: translateY(-6px) scale(1.04); }
+    }
+
+    #fotostiker { opacity: 0; transform: scale(0.2); }
+
+    /* ── Slide Carousel Wrapper ── */
+    #slideWrapper {
+      width: min(92vw, 420px);
+      overflow-x: clip;    /* potong horizontal saja — slide tidak bocor ke samping */
+      overflow-y: visible; /* biarkan surat resep naik ke atas saat peek */
+      flex-shrink: 0;
+    }
+
+    #pergeseran {
+      display: flex;
+      flex-wrap: nowrap;
+      width: 100%;
+      overflow: visible; /* allow vertical overflow for paper */
+      transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ── Slide Base Style (Clean, Borderless, Centered) ── */
+    .slide-card {
+      flex-shrink: 0; width: 100%;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center;
+      min-height: 200px;
+      padding: 10px 14px;
+      background: transparent !important;
+      border: none !important;
+      border-radius: 0 !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      box-shadow: none !important;
+      color: #fff; line-height: 1.5;
+      transform-origin: center center;
+    }
+
+    /* Subtle breathe zoom for borderless cards */
+    @keyframes breatheZoom {
+      0%   { transform: scale(1.000); }
+      50%  { transform: scale(1.025); }
+      100% { transform: scale(1.000); }
+    }
+
+    /* Slide entrance zoom-in animation with elastic depth */
+    @keyframes slideEnter {
+      0%   { transform: scale(0.82) translateY(12px); opacity: 0; filter: blur(4px); }
+      65%  { transform: scale(1.035) translateY(-2px); opacity: 1; filter: blur(0px); }
+      100% { transform: scale(1.000) translateY(0); opacity: 1; }
+    }
+    .slide-enter {
+      animation: slideEnter 0.55s cubic-bezier(0.34, 1.35, 0.64, 1) both !important;
+    }
+
+    .slide-title {
+      font-size: clamp(21px, 6vw, 27px);
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      color: #ffffff;
+      min-height: 38px;
+      display: block;
+      text-align: center;
+      margin: 0 auto 6px;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      text-shadow:
+        0 2px 10px rgba(0,0,0,0.85),
+        0 4px 22px rgba(0,0,0,0.7),
+        0 0 35px rgba(255, 77, 109, 0.35);
+    }
+
+    .slide-text {
+      font-size: clamp(14px, 4vw, 17px);
+      font-weight: 600;
+      line-height: 1.55;
+      letter-spacing: 0.15px;
+      color: #ffffff;
+      min-height: 52px;
+      display: block;
+      text-align: center;
+      margin: 0 auto;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      text-shadow:
+        0 2px 8px rgba(0,0,0,0.85),
+        0 4px 18px rgba(0,0,0,0.65);
+    }
+
+    .slide-arrows {
+      font-size: clamp(16px, 4.5vw, 20px);
+      font-weight: 900;
+      letter-spacing: 3px;
+      color: #ffffff;
+      margin-top: 10px;
+      text-shadow:
+        0 2px 8px rgba(0,0,0,0.85),
+        0 0 16px rgba(255, 77, 109, 0.6);
+      animation: arrowBob 1.2s ease-in-out infinite alternate;
+      transition: opacity 0.4s ease;
+    }
+
+    /* Romantic Typing Cursor */
+    .romantic-cursor {
+      display: inline-block;
+      margin-left: 3px;
+      font-size: 0.85em;
+      color: var(--pink);
+      animation: cursorBlink 0.75s ease-in-out infinite alternate;
+      vertical-align: baseline;
+    }
+    @keyframes cursorBlink {
+      0%   { opacity: 1; transform: scale(1.1); filter: drop-shadow(0 0 6px rgba(255,77,109,0.9)); }
+      100% { opacity: 0.15; transform: scale(0.9); }
+    }
+    .cursor-fade {
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    .ti-cursor {
+      color: var(--pink) !important;
+      font-weight: 800 !important;
+      text-shadow: 0 0 10px rgba(255, 77, 109, 0.95) !important;
+      font-size: 1.05em;
+      display: inline-block;
+      margin-left: 2px;
+      animation: cursorBlink 0.65s ease-in-out infinite alternate;
+      will-change: opacity, transform;
+    }
+    @keyframes arrowBob {
+      0%   { transform: translateX(0); opacity: 0.7; }
+      100% { transform: translateX(6px); opacity: 1; }
+    }
+
+    .slide-accent {
+      color: var(--pink-pale);
+      text-shadow: 0 2px 8px rgba(0,0,0,0.85), 0 0 15px rgba(255, 77, 109, 0.5);
+    }
+
+    /* ── Pagination Dots Indicator ── */
+    .slide-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      margin-top: 6px;
+      margin-bottom: 4px;
+      transition: opacity 0.4s ease;
+    }
+
+    .s-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.35);
+      transition: all 0.3s cubic-bezier(0.34, 1.3, 0.64, 1);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.5);
+    }
+
+    .s-dot.active {
+      width: 8.5px; height: 8.5px;
+      background: #ffffff;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.95), 0 0 18px rgba(255, 77, 109, 0.7);
+      transform: scale(1.25);
+    }
+
+    /* ── Slide 4: Transparent — amplop berdiri sendiri di tengah ── */
+    #slide4 {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 220px;
+      padding: 0;
+      margin: 0;
+      overflow: visible;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      animation: none !important;
+    }
+
+    /* ── Warm Romantic Overlay (aktif di slide4) ── */
+    #romanticWarm {
+      position: fixed; inset: 0;
+      z-index: 1;
+      background: radial-gradient(ellipse at center bottom,
+        rgba(255, 60, 90, 0.18) 0%,
+        rgba(255, 120, 80, 0.08) 50%,
+        transparent 80%
+      );
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 1.2s ease;
+    }
+    #romanticWarm.show { opacity: 1; }
+
+    /* ──"Untuk Kamu" floating label ── */
+    #envForLabel {
+      font-size: clamp(12px, 3.5vw, 14px);
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      text-shadow:
+        0 0 16px rgba(255, 77, 109, 1),
+        0 0 40px rgba(255, 77, 109, 0.6),
+        0 2px 6px rgba(0,0,0,0.6);
+      margin-bottom: 10px;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.34, 1.3, 0.64, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    #envForLabel.show {
+      opacity: 1;
+      transform: translateY(0);
+      animation: labelDrift 3.5s ease-in-out infinite alternate;
+    }
+    @keyframes labelDrift {
+      0%   { transform: translateY(0) scale(1); }
+      100% { transform: translateY(-4px) scale(1.02); }
+    }
+
+    /* ── Petunjuk Swipe Lembut Resep (Fixed Pill di Bawah agar Jelas & Tidak Overlapping) ── */
+    .swipe-hint-badge {
+      position: fixed;
+      bottom: max(env(safe-area-inset-bottom, 0px), 16px);
+      left: 50%;
+      transform: translateX(-50%) translateY(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 20px;
+      background: rgba(16, 11, 20, 0.88) !important;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(255, 182, 193, 0.65) !important;
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), 0 0 18px rgba(255, 77, 109, 0.35) !important;
+      color: #ffffff;
+      font-size: clamp(12.5px, 3.5vw, 14px);
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.34, 1.4, 0.64, 1);
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      z-index: 60;
+    }
+    .swipe-hint-badge.show {
+      display: inline-flex;
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+      animation: swipeBounce 1.5s ease-in-out infinite alternate;
+    }
+    @keyframes swipeBounce {
+      0%   { transform: translateX(-50%) translateY(0); }
+      100% { transform: translateX(calc(-50% - 6px)) translateY(0); }
+    }
+
+    /* ── Kelopak bunga jatuh ── */
+    .petal {
+      position: fixed;
+      top: -40px;
+      pointer-events: none;
+      z-index: 95;
+      font-size: 14px;
+      opacity: 0;
+      animation: petalFall linear forwards;
+    }
+    @keyframes petalFall {
+      0%   { transform: translateY(0)     translateX(0)   rotate(0deg)   scale(0.9); opacity: 0; }
+      6%   { opacity: 0.85; }
+      50%  { transform: translateY(50vh)  translateX(var(--sway))        rotate(var(--r1)) scale(0.85); }
+      92%  { opacity: 0.7; }
+      100% { transform: translateY(112vh) translateX(var(--sway2)) rotate(var(--r2)) scale(0.6); opacity: 0; }
+    }
+
+
+
+    /* ── Enhanced envelope glow saat romantic mode ── */
+    .envelope.romantic {
+      box-shadow:
+        0 8px 28px rgba(255, 77, 109, 0.5),
+        0 0 40px rgba(255, 100, 120, 0.25),
+        0 0 80px rgba(255, 77, 109, 0.12);
+      animation: envGlow 2.5s ease-in-out infinite alternate;
+    }
+    @keyframes envGlow {
+      0%   { box-shadow: 0 8px 28px rgba(255,77,109,0.5), 0 0 40px rgba(255,100,120,0.2), 0 0 80px rgba(255,77,109,0.1); }
+      100% { box-shadow: 0 12px 40px rgba(255,77,109,0.7), 0 0 60px rgba(255,100,120,0.4), 0 0 100px rgba(255,77,109,0.2); }
+    }
+
+    #slide4.active-romantic .envelope-scene {
+      animation: envSceneBreathe 4s ease-in-out infinite alternate;
+    }
+    @keyframes envSceneBreathe {
+      0%   { transform: scale(1.0); }
+      50%  { transform: scale(1.03); }
+      100% { transform: scale(1.0); }
+    }
+
+    .envelope-scene {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      height: 180px;
+      min-height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+    }
+
+    /* ── ENVELOPE BODY — Mewah, Berkontur Jelas & Romantis DI TENGAH ── */
+    .envelope {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: min(285px, 86vw);
+      height: 160px;
+      background: linear-gradient(155deg, #d90429 0%, #a4133c 55%, #720026 100%);
+      border: 1.5px solid rgba(255, 182, 193, 0.45);
+      border-radius: 14px;
+      box-shadow:
+        0 16px 45px rgba(0, 0, 0, 0.65),
+        0 0 35px rgba(255, 77, 109, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      cursor: pointer;
+      z-index: 5;
+      transition:
+        transform 0.65s cubic-bezier(0.34, 1.25, 0.64, 1),
+        opacity   0.5s ease,
+        box-shadow 0.5s ease;
+    }
+
+    /* Flap top */
+    .env-flap {
+      position: absolute;
+      top: 0; left: 0;
+      width: 0; height: 0;
+      border-left:  calc(min(290px, 86vw) / 2) solid transparent;
+      border-right: calc(min(290px, 86vw) / 2) solid transparent;
+      border-top:   95px solid #c9184a;
+      transform-origin: top center;
+      transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 8;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.45));
+      pointer-events: none;
+    }
+
+    /* Pocket bottom */
+    .env-pocket {
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 0;
+      border-left:  calc(min(290px, 86vw) / 2) solid #8f0e30;
+      border-right: calc(min(290px, 86vw) / 2) solid #8f0e30;
+      border-bottom: 92px solid #590d22;
+      border-top:    75px solid transparent;
+      border-radius: 0 0 14px 14px;
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    /* Wax seal */
+    .wax-seal {
+      position: absolute;
+      top: 55px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 50px; height: 50px;
+      background: radial-gradient(circle, #ff4d6d 0%, #c9184a 65%, #590d22 100%);
+      border: 2px solid #ffd166;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px;
+      box-shadow:
+        0 0 22px rgba(255, 77, 109, 0.9),
+        0 4px 14px rgba(0,0,0,0.5);
+      z-index: 9;
+      cursor: pointer;
+      animation: waxPulse 1.6s ease-in-out infinite alternate;
+      transition: transform 0.5s ease, opacity 0.4s ease;
+    }
+
+    @keyframes waxPulse {
+      0%   { transform: translateX(-50%) scale(1);    box-shadow: 0 0 18px rgba(255,77,109,0.85); }
+      100% { transform: translateX(-50%) scale(1.12); box-shadow: 0 0 30px rgba(255,77,109,1); }
+    }
+
+    .env-label {
+      position: absolute;
+      bottom: 12px; left: 0; width: 100%;
+      text-align: center;
+      font-size: 11.5px; font-weight: 700;
+      color: #ffccd5;
+      z-index: 10;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      letter-spacing: 0.3px;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.85);
+    }
+
+    /* ── Envelope Open State ── */
+    .envelope.open {
+      transform: translate(-50%, calc(-50% + 22px)) scale(0.92);
+      opacity: 0.85;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    }
+    .envelope.open .env-flap {
+      transform: rotateX(180deg);
+      z-index: 2;
+    }
+    .envelope.open .wax-seal {
+      transform: translateX(-50%) scale(0) rotate(120deg);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .envelope.open .env-label {
+      opacity: 0;
+    }
+
+    /* ── Kertas Resep (MUNCUL DI TENGAH RAPI & BESAR, z-index: 30) ── */
+    .prescription-paper {
+      position: absolute;
+      top: 46%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.65);
+      width: min(360px, 94vw);
+      max-height: min(360px, 50dvh);
+      text-align: left;
+      background: #fffdf9;
+      color: #2b2b2b;
+      border: 1.5px solid #dfcfbe;
+      border-radius: 18px;
+      padding: 16px 18px 14px;
+      font-family: var(--font-mono);
+      box-shadow:
+        0 22px 55px rgba(0,0,0,0.7),
+        0 0 0 1px rgba(255,182,193,0.35);
+      z-index: 30; /* SELALU DI DEPAN AMPLOP */
+      opacity: 0;
+      pointer-events: none;
+      cursor: pointer;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      transition: transform 0.38s cubic-bezier(0.34, 1.4, 0.64, 1), box-shadow 0.35s ease;
+    }
+
+
+
+    /* Saat terbuka — langsung tampil penuh & terpusat di depan amplop */
+    .prescription-paper.open {
+      pointer-events: auto;
+      animation:
+        paperRise 0.65s cubic-bezier(0.34, 1.25, 0.64, 1) forwards,
+        paperBreatheZoom 4s ease-in-out 0.65s infinite alternate;
+    }
+
+    /* Efek Zoom Interaktif saat surat diketuk untuk dibaca jelas */
+    .prescription-paper.zoomed {
+      animation: none !important;
+      transform: translate(-50%, -50%) scale(1.10) !important;
+      box-shadow:
+        0 30px 80px rgba(0,0,0,0.85),
+        0 0 45px rgba(255, 77, 109, 0.5),
+        0 0 0 2px rgba(255, 182, 193, 0.75) !important;
+      z-index: 100 !important;
+    }
+
+    @keyframes paperRise {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, calc(-50% + 40px)) scale(0.65);
+        filter: blur(4px);
+      }
+      100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.0);
+        filter: blur(0px);
+      }
+    }
+
+    @keyframes paperBreatheZoom {
+      0%   { transform: translate(-50%, -50%) scale(1.00); }
+      100% { transform: translate(-50%, -52%) scale(1.02); }
+    }
+
+    /* ── Prescription Paper Content ── */
+    .rx-header {
+      border-bottom: 2px dashed #c5b3a0;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .rx-clinic { 
+      font-size: clamp(10px, 2.8vw, 11.5px); 
+      color: #777; 
+      margin-top: 2px;
+      font-family: var(--font-mono);
+    }
+    .rx-title-text {
+      font-family: var(--font-main);
+      font-size: clamp(13.5px, 3.8vw, 15.5px); 
+      font-weight: 800;
+      color: var(--red-deep);
+      letter-spacing: 0.4px;
+    }
+
+    .rx-stamp-valid {
+      border: 1.5px solid #2b9348;
+      color: #2b9348;
+      background: rgba(43, 147, 72, 0.08);
+      font-family: var(--font-main);
+      font-size: 8px; 
+      font-weight: 800;
+      padding: 2.5px 7px;
+      border-radius: 50px;
+      transform: rotate(-4deg);
+      white-space: nowrap;
+      flex-shrink: 0;
+      letter-spacing: 0.3px;
+    }
+
+    .rx-symbol-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .rx-symbol {
+      font-size: 22px; 
+      font-weight: 700;
+      font-style: italic;
+      color: var(--red-deep);
+      line-height: 1;
+    }
+
+    .rx-symbol-desc {
+      font-size: 8px;
+      color: #888;
+      font-style: italic;
+    }
+
+    .rx-body { 
+      font-size: clamp(12px, 3.4vw, 13.5px); 
+      line-height: 1.5; 
+      color: #2b2b2b; 
+    }
+
+    .rx-item {
+      margin-bottom: 7px;
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .rx-highlight-wish {
+      margin-top: 8px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #fff0f3, #ffe5ec);
+      border: 1.5px solid #ffb3c1;
+      color: #800f2f;
+      font-family: var(--font-main);
+      font-size: clamp(13px, 3.6vw, 14.5px);
+      font-weight: 800;
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    .rx-item::before {
+      content: '•';
+      position: absolute; 
+      left: 0;
+      color: var(--pink); 
+      font-weight: 900;
+      font-size: 13px;
+      line-height: 1;
+      top: 0px;
+    }
+
+    .rx-item b { color: #800f2f; font-weight: 700; }
+
+    .rx-footer {
+      margin-top: 8px;
+      padding-top: 7px;
+      border-top: 1px dashed #c5b3a0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .rx-footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: clamp(9.5px, 2.6vw, 11px);
+      color: #666;
+    }
+
+    .rx-side-effect {
+      font-style: italic;
+      color: #a4133c;
+      font-weight: 600;
+    }
+
+    .rx-patient {
+      font-weight: 700;
+      color: #333;
+    }
+
+    .rx-signature {
+      margin-top: 2px;
+      padding-top: 4px;
+      border-top: 0.5px dotted #e2d5c5;
+      text-align: right;
+      font-size: 8.5px;
+      font-style: italic;
+      font-weight: 700;
+      color: var(--red-deep);
+      letter-spacing: 0.2px;
+    }
+
+
+    .rx-zoom-hint {
+      margin-top: 5px;
+      text-align: center;
+      font-size: 7.5px;
+      color: #999;
+      font-style: italic;
+      letter-spacing: 0.2px;
+      user-select: none;
+    }
+
+    /* ── Slide 6: Voucher ── */
+    .ticket-wrap {
+      position: relative;
+      width: min(280px, 85vw);
+      height: 118px;
+      border-radius: 15px;
+      filter: drop-shadow(0 8px 20px rgba(255, 75, 110, 0.35));
+      display: none;
+      margin-top: 8px;
+      animation: ticketZoomIn 0.65s cubic-bezier(0.34, 1.3, 0.64, 1) both;
+      transition: transform 0.4s ease;
+    }
+
+    .ticket-zoom-reward {
+      animation: ticketRewardPop 0.85s cubic-bezier(0.34, 1.45, 0.64, 1) forwards !important;
+    }
+
+    @keyframes ticketRewardPop {
+      0%   { transform: scale(1.0); }
+      40%  { transform: scale(1.10); filter: drop-shadow(0 14px 35px rgba(255, 77, 109, 0.75)); }
+      75%  { transform: scale(0.98); }
+      100% { transform: scale(1.035); filter: drop-shadow(0 10px 28px rgba(255, 77, 109, 0.5)); }
+    }
+
+    @keyframes ticketZoomIn {
+      0%   { transform: scale(0.82); opacity: 0; }
+      70%  { transform: scale(1.04); opacity: 1; }
+      100% { transform: scale(1.00); opacity: 1; }
+    }
+
+    .ticket-body {
+      position: absolute; inset: 0;
+      background: #fffdf9;
+      border-radius: 15px;
+      overflow: hidden;
+    }
+
+    .ticket-body::before, .ticket-body::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 18px; height: 18px;
+      background: #0b090a;
+      border-radius: 50%;
+      transform: translateY(-50%);
+      z-index: 5;
+    }
+
+    .ticket-body::before { left: -9px; }
+    .ticket-body::after  { right: -9px; }
+
+    .ticket-inner {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, #fff0f3, #ffe3e8, #ffd1dc);
+      border: 2px dashed #f5a3b8;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      padding: 10px 18px;
+    }
+
+    .ticket-left {
+      flex: 1;
+      padding-right: 8px;
+      border-right: 1.5px dotted #f0a0b5;
+    }
+
+    .ticket-badge {
+      display: inline-block;
+      background: var(--pink);
+      color: #fff;
+      font-size: 7.5px; font-weight: 800;
+      letter-spacing: 0.6px;
+      padding: 1px 7px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    .ticket-title {
+      font-size: 11px; font-weight: 800;
+      color: #c9184a; line-height: 1.25;
+    }
+
+    .ticket-desc {
+      font-size: 8.5px; font-weight: 600;
+      color: #6a4049; margin-top: 3px;
+      line-height: 1.3;
+    }
+
+    .ticket-right {
+      width: 52px;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .ticket-seal {
+      border: 1.5px solid var(--pink);
+      color: var(--pink);
+      font-size: 8px; font-weight: 800;
+      padding: 4px 5px;
+      border-radius: 7px;
+      transform: rotate(-7deg);
+      background: rgba(255,255,255,0.8);
+      line-height: 1.2;
+      text-align: center;
+    }
+
+    #scratchCanvas {
+      position: absolute; inset: 0;
+      border-radius: 15px;
+      cursor: grab;
+      touch-action: none;
+      z-index: 6;
+      transition: opacity 0.5s ease;
+    }
+
+    .scratch-meta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 9px;
+    }
+
+    #scratchHint {
+      font-size: 11px; font-weight: 700;
+      color: #ffd60a;
+      display: none;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.8);
+    }
+
+    #scratchProgress {
+      display: none;
+      background: rgba(255,77,109,0.2);
+      border: 1px solid var(--pink);
+      color: var(--pink-pale);
+      font-size: 10px; font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 20px;
+    }
+
+    /* ── Buttons ── */
+    #Tombol {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: min(92vw, 420px);
+      opacity: 0;
+      transform: scale(0.2);
+      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.34, 1.3, 0.64, 1);
+      z-index: 10;
+    }
+
+    #Tombol a, #btnGamau {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 22px;
+      border-radius: 50px;
+      border: 1.5px solid rgba(255,255,255,0.3);
+      background: linear-gradient(135deg, rgba(255,77,109,0.9), rgba(255,143,163,0.88));
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow:
+        0 6px 22px rgba(255,77,109,0.4),
+        inset 0 1px 0 rgba(255,255,255,0.2);
+      color: #fff;
+      font-family: var(--font-main);
+      font-size: clamp(12px, 3.4vw, 14px);
+      font-weight: 800;
+      letter-spacing: 0.1px;
+      white-space: nowrap;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      -webkit-user-select: none;
+      user-select: none;
+      text-decoration: none;
+      touch-action: manipulation;
+    }
+
+    #Tombol a:active, #btnGamau:active { transform: scale(0.94); }
+
+    #btnMau {
+      background: linear-gradient(135deg, #ff4d6d, #ff8fa3) !important;
+      box-shadow: 0 6px 22px rgba(255, 77, 109, 0.45) !important;
+      animation: btnPulse 1.6s ease-in-out infinite alternate;
+    }
+    @keyframes btnPulse {
+      0%   { transform: scale(1); box-shadow: 0 6px 20px rgba(255, 77, 109, 0.45); }
+      100% { transform: scale(1.05); box-shadow: 0 8px 28px rgba(255, 77, 109, 0.7); }
+    }
+
+    #btnGamau {
+      background: rgba(255, 255, 255, 0.24) !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.55) !important;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25) !important;
+      color: #ffffff !important;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+      transition: left 0.24s cubic-bezier(0.34, 1.3, 0.64, 1), top 0.24s cubic-bezier(0.34, 1.3, 0.64, 1), transform 0.2s ease, background 0.2s ease;
+      touch-action: manipulation;
+    }
+
+    .sembunyi { display: none !important; }
+
+    /* ── Particle Effects ── */
+    .fa-heart, .fa-star {
+      position: fixed;
+      top: -10vh;
+      pointer-events: none;
+      z-index: 99;
+      animation: floatDown linear 1 forwards;
+    }
+
+    @keyframes floatDown {
+      0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+      8%   { opacity: 0.85; }
+      90%  { opacity: 0.8; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    .floating-burst {
+      position: fixed;
+      bottom: 25vh;
+      font-size: 18px;
+      pointer-events: none;
+      z-index: 99;
+      animation: burstUp 2.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+    }
+
+    @keyframes burstUp {
+      0%   { transform: translate(0,0) scale(0.2); opacity: 0; }
+      18%  { opacity: 1; transform: scale(1.35); }
+      100% { transform: translate(var(--tx), -70vh) scale(0.7) rotate(var(--tr)); opacity: 0; }
+    }
+
+    /* ── Paper Airplane (Horizontal Perspective) ── */
+    #paperAirplane {
+      display: none;
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      width: 140px;
+      height: 70px;
+      z-index: 1000;
+      pointer-events: none;
+      will-change: transform, opacity;
+      transform: translate3d(-50%, -50%, 0);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .airplane-wrapper {
+      width: 100%;
+      height: 100%;
+      will-change: transform;
+      filter:
+        drop-shadow(0 14px 22px rgba(0, 0, 0, 0.38))
+        drop-shadow(0 2px 12px rgba(255, 77, 109, 0.45));
+    }
+
+    .airplane-wrapper svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    /* Streamer Vapor Trail attached directly to the airplane SVG */
+    .plane-streamer {
+      opacity: 0.8;
+      animation: streamerPulse 1.2s ease-in-out infinite alternate;
+    }
+    @keyframes streamerPulse {
+      0%   { opacity: 0.55; }
+      100% { opacity: 0.95; }
+    }
+
+    /* Authentic Horizontal Aerodynamic Flight — Ultra Smooth GPU Gliding */
+    .fly-horizontal, .fly-away-3d {
+      display: block !important;
+      animation: paperPlaneHorizontalGlide 3.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    }
+
+    @keyframes paperPlaneHorizontalGlide {
+      /* 0%: Muncul membesar dari lipatan kartu */
+      0% {
+        transform: translate3d(-50%, -50%, 0) scale(0.18) rotate(0deg);
+        opacity: 0;
+      }
+      /* 15%: Terbuka sempurna di tengah */
+      15% {
+        transform: translate3d(-50%, -50%, 0) scale(1.0) rotate(0deg);
+        opacity: 1;
+      }
+      /* 28%: Ancang-ancang tarik ke kiri sedikit sebelum melesat */
+      28% {
+        transform: translate3d(-58%, -49%, 0) scale(1.0) rotate(-2deg);
+        opacity: 1;
+      }
+      /* 100%: Meluncur mulus tanpa henti melintasi layar ke cakrawala kanan */
+      100% {
+        transform: translate3d(calc(120vw), -51%, 0) scale(0.82) rotate(1deg);
+        opacity: 0;
+      }
+    }
+
+    /* ── Flight Trails (Asap Lembut, Bunga & Kilau Sayap) ── */
+    .flight-trail-puff {
+      position: fixed;
+      pointer-events: none;
+      z-index: 999;
+      animation: puffDrift 1.4s cubic-bezier(0.2, 0.8, 0.4, 1) forwards;
+      filter: drop-shadow(0 2px 6px rgba(255, 77, 109, 0.4));
+    }
+
+    @keyframes puffDrift {
+      0% {
+        opacity: 0.95;
+        transform: translate(-50%, -50%) scale(1) rotate(0deg);
+      }
+      50% {
+        opacity: 0.7;
+        transform: translate(calc(-50% - 15px), calc(-50% + var(--sway, 0px))) scale(0.85) rotate(12deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% - 35px), calc(-50% + var(--sway, 0px) * 1.5)) scale(0.4) rotate(25deg);
+      }
+    }
+
+    .flight-wing-spark {
+      position: fixed;
+      pointer-events: none;
+      z-index: 998;
+      width: 4.5px;
+      height: 4.5px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow:
+        0 0 8px 2px rgba(255, 255, 255, 0.9),
+        0 0 16px 4px rgba(255, 77, 109, 0.8);
+      animation: sparkFade 0.9s ease-out forwards;
+    }
+
+    @keyframes sparkFade {
+      0%   { opacity: 1; transform: scale(1.2); }
+      100% { opacity: 0; transform: scale(0.2) translateY(14px); }
+    }
+
+    /* 3D Folding of Card into Plane */
+    .folding-card {
+      animation: foldCard3D 0.95s cubic-bezier(0.4, 0, 0.2, 1) forwards !important;
+      transform-style: preserve-3d;
+    }
+
+    @keyframes foldCard3D {
+      0% {
+        transform: scale(1) rotateX(0deg) rotateY(0deg);
+        opacity: 1;
+      }
+      40% {
+        transform: scale(0.82) rotateX(30deg) rotateY(-20deg);
+        opacity: 0.88;
+      }
+      75% {
+        transform: scale(0.4) rotateX(75deg) rotateY(55deg);
+        opacity: 0.55;
+      }
+      100% {
+        transform: scale(0.05) rotateX(90deg) rotateY(90deg);
+        opacity: 0;
+      }
+    }
+
+    /* ── Swal Overrides ── */
+    .swal2-modal {
+      width: 86vw !important;
+      max-width: 320px !important;
+      background: rgba(18, 13, 24, 0.96) !important;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.8), 0 0 24px rgba(255,77,109,0.3) !important;
+      border: 2px solid var(--card-border) !important;
+      border-radius: 26px !important;
+      color: #fff !important;
+      padding: 22px 18px 20px !important;
+    }
+
+    .swal2-image {
+      border-radius: 50% !important;
+      border: 3px solid rgba(255, 182, 193, 0.6) !important;
+      padding: 4px !important;
+      background: rgba(255, 255, 255, 0.95) !important;
+      box-shadow: 0 6px 20px rgba(255, 77, 109, 0.4) !important;
+      margin: 4px auto 14px auto !important;
+      object-fit: cover !important;
+    }
+
+    .swal2-title {
+      color: #fff !important;
+      font-size: 16px !important;
+      font-weight: 800 !important;
+      font-family: var(--font-main) !important;
+      margin-bottom: 6px !important;
+    }
+
+    .swal2-html-container {
+      color: rgba(255, 255, 255, 0.9) !important;
+      font-size: 13.5px !important;
+      line-height: 1.55 !important;
+      font-family: var(--font-main) !important;
+      margin: 6px 0 16px 0 !important;
+    }
+
+    .swal2-confirm {
+      border-radius: 50px !important;
+      padding: 10px 24px !important;
+      font-weight: 800 !important;
+      font-size: 13.5px !important;
+      letter-spacing: 0.3px !important;
+      font-family: var(--font-main) !important;
+      background: linear-gradient(135deg, #ff4d6d, #ff8fa3) !important;
+      box-shadow: 0 6px 20px rgba(255, 77, 109, 0.5) !important;
+      border: none !important;
+    }
+
+    .ti-cursor {
+      display: inline-block !important;
+      color: var(--pink);
+      font-weight: 900;
+    }
+
+    /* ── Cute Floating Vinyl Music Player ── */
+    .music-widget {
+      position: fixed;
+      top: max(env(safe-area-inset-top, 0px), 14px);
+      right: 14px;
+      z-index: 250;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.25s cubic-bezier(0.34, 1.4, 0.64, 1);
+    }
+    .music-widget:hover { transform: scale(1.12); }
+    .music-widget:active { transform: scale(0.92); }
+
+    .vinyl-disc {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #2a2a2a 18%, #141414 55%, #080808 100%);
+      border: 2px solid rgba(255, 182, 193, 0.75);
+      box-shadow:
+        0 4px 16px rgba(0, 0, 0, 0.55),
+        0 0 14px rgba(255, 77, 109, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      animation: spinVinyl 4.5s linear infinite;
+    }
+    .vinyl-disc.paused {
+      animation-play-state: paused;
+      filter: grayscale(0.7) opacity(0.7);
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+    .vinyl-groove {
+      position: absolute;
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      border: 1px dashed rgba(255, 255, 255, 0.22);
+      pointer-events: none;
+    }
+    .vinyl-core {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff4d6d, #c9184a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8px;
+      color: #fff;
+      box-shadow: 0 0 6px rgba(255, 77, 109, 0.9);
+      pointer-events: none;
+    }
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    .music-note-float {
+      position: fixed;
+      pointer-events: none;
+      font-size: 13.5px;
+      z-index: 249;
+      animation: floatNote 2s ease-out forwards;
+      opacity: 0;
+    }
+    @keyframes floatNote {
+      0%   { transform: translateY(0) scale(0.6) rotate(0deg); opacity: 0.95; }
+      50%  { transform: translateY(-20px) translateX(var(--nx, -8px)) scale(1.1) rotate(15deg); opacity: 0.85; }
+      100% { transform: translateY(-42px) translateX(var(--nx2, -16px)) scale(0.65) rotate(-15deg); opacity: 0; }
+    }
+
+    /* ── Screen Tap Particles & Double-Tap Heart ── */
+    .tap-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      user-select: none;
+      animation: tapFloat 0.75s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+    }
+    @keyframes tapFloat {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.5);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.2) rotate(var(--rot));
+      }
+    }
+
+    .double-tap-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 10000;
+      user-select: none;
+      font-size: 52px;
+      transform: translate(-50%, -50%) scale(0);
+      filter: drop-shadow(0 6px 18px rgba(255, 77, 109, 0.95));
+      animation: doubleTapPop 0.85s cubic-bezier(0.34, 1.45, 0.64, 1) forwards;
+    }
+    @keyframes doubleTapPop {
+      0%   { transform: translate(-50%, -50%) scale(0) rotate(-20deg); opacity: 0.95; }
+      40%  { transform: translate(-50%, -50%) scale(1.3) rotate(8deg); opacity: 1; }
+      70%  { transform: translate(-50%, -60%) scale(1.1) rotate(0deg); opacity: 0.9; }
+      100% { transform: translate(-50%, -90%) scale(0.75) rotate(12deg); opacity: 0; }
+    }
+
+    /* ── Medical ECG Pulse Wave (OSCE Theme) ── */
+    .ecg-pulse-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin: 2px 0 10px;
+      font-size: clamp(14px, 4vw, 17px);
+      color: #ffb3c1;
+      letter-spacing: 2px;
+      text-shadow:
+        0 0 10px rgba(255, 77, 109, 0.85),
+        0 0 20px rgba(255, 77, 109, 0.4);
+      animation: ecgGlow 2s ease-in-out infinite alternate;
+    }
+    .ecg-heart {
+      display: inline-block;
+      font-size: 15px;
+      animation: ecgBeat 1.2s ease-in-out infinite;
+    }
+    @keyframes ecgBeat {
+      0%, 100% { transform: scale(1); }
+      15%      { transform: scale(1.35); }
+      30%      { transform: scale(1); }
+      45%      { transform: scale(1.22); }
+    }
+    @keyframes ecgGlow {
+      0%   { filter: drop-shadow(0 0 4px rgba(255, 77, 109, 0.6)); }
+      100% { filter: drop-shadow(0 0 12px rgba(255, 77, 109, 1)); }
+    }
+
+    /* ── Confetti Celebration Particle ── */
+    .confetti-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 120;
+      animation: confettiFall var(--fall-speed) linear forwards;
+    }
+    @keyframes confettiFall {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(105vh) translateX(var(--fall-sway)) rotate(var(--fall-rot));
+        opacity: 0;
+      }
+    }
+
+    /* ── Prescription Signature Stamp ── */
+    .rx-signature {
+      margin-top: 6px;
+      padding-top: 4px;
+      font-size: 8px;
+      font-weight: 700;
+      color: #a4133c;
+      text-align: right;
+      font-family: var(--font-main);
+      letter-spacing: 0.25px;
+    }
+    /* ── Minimalist Cute Final Modal (Pesan Singkat + GIF + Direct Chat) ── */
+    .swal2-popup.final-swal-popup {
+      background: rgba(22, 14, 28, 0.94) !important;
+      backdrop-filter: blur(24px) !important;
+      -webkit-backdrop-filter: blur(24px) !important;
+      border: 1px solid rgba(255, 182, 193, 0.35) !important;
+      border-radius: 26px !important;
+      box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.7),
+        0 0 35px rgba(255, 77, 109, 0.25) !important;
+      padding: 22px 18px 20px !important;
+      max-width: min(90vw, 360px) !important;
+      color: #fff !important;
+      font-family: var(--font-main) !important;
+      animation: finalPopIn 0.45s cubic-bezier(0.34, 1.4, 0.64, 1) !important;
+    }
+    .swal2-popup.final-swal-popup .swal2-close {
+      color: rgba(255, 255, 255, 0.65) !important;
+      font-size: 24px !important;
+      top: 10px !important;
+      right: 12px !important;
+      transition: color 0.2s ease !important;
+    }
+    .swal2-popup.final-swal-popup .swal2-close:hover {
+      color: #ff4d6d !important;
+    }
+    @keyframes finalPopIn {
+      from { transform: scale(0.82); opacity: 0; }
+      to   { transform: scale(1.0);  opacity: 1; }
+    }
+
+    .final-modal-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      width: 100%;
+    }
+
+    .final-gif-wrap {
+      width: 95px;
+      height: 95px;
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 6px 18px rgba(255, 77, 109, 0.45));
+    }
+    .final-gif {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 16px;
+    }
+
+    .final-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 8px;
+      letter-spacing: -0.2px;
+      text-shadow: 0 2px 10px rgba(255, 77, 109, 0.5);
+    }
+
+    .final-desc {
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.92);
+      margin-bottom: 12px;
+      font-weight: 400;
+      padding: 0 4px;
+    }
+
+    .final-quote-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 182, 193, 0.3);
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #ffe3e8;
+      line-height: 1.45;
+      margin-bottom: 16px;
+      width: 100%;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .final-btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+      margin-top: 2px;
+    }
+
+    /* Tombol Klaim Reward - Simpel, Minimalis, Romantis & Lucu */
+    .btn-final-ig {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #ff4d6d 0%, #ff758f 50%, #f72585 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 50px;
+      padding: 13px 20px;
+      cursor: pointer;
+      font-family: var(--font-main);
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      box-shadow:
+        0 6px 22px rgba(255, 77, 109, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      transition: transform 0.2s cubic-bezier(0.34, 1.4, 0.64, 1), box-shadow 0.2s;
+      -webkit-tap-highlight-color: transparent;
+      animation: btnPulse 1.8s ease-in-out infinite alternate;
+      text-decoration: none;
+    }
+    .btn-final-ig:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 10px 28px rgba(255, 77, 109, 0.7);
+    }
+    .btn-final-ig:active {
+      transform: scale(0.96);
+    }
+
+    .btn-icon {
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .btn-main-text {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    /* Toast Notification for Clipboard */
+    .claim-toast {
+      position: fixed;
+      top: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(16, 11, 20, 0.95);
+      border: 1.5px solid #ff8fa3;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 20px;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-align: center;
+      line-height: 1.4;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 20px rgba(255, 77, 109, 0.5);
+      z-index: 100000;
+      animation: toastAnim 2.6s ease forwards;
+      pointer-events: none;
+    }
+    @keyframes toastAnim {
+      0%   { opacity: 0; transform: translate(-50%, -15px) scale(0.9); }
+      15%  { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      80%  { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -10px) scale(0.95); }
+    }
+  
+    /* ── Responsive Mobile Optimizations across all phone sizes ── */
+    @media (max-height: 700px) {
+      .stiker { width: 85px !important; height: 85px !important; }
+      .pc-card { gap: 10px !important; }
+      .pc-pad { gap: 9px !important; }
+      .pc-dot { width: 38px !important; height: 38px !important; font-size: 17px !important; }
+      .pc-dots { gap: 10px !important; margin: 2px 0 !important; }
+      .prescription-paper { max-height: 52dvh !important; padding: 12px 14px 10px !important; }
+      .slide-text { min-height: 42px !important; }
+      #Tombol a, #btnGamau { min-height: 42px !important; padding: 0 18px !important; }
+    }
+
+    @media (max-width: 360px) {
+      .pc-card { width: 92vw !important; gap: 8px !important; }
+      .pc-pad { gap: 8px !important; }
+      .pc-dot { width: 36px !important; height: 36px !important; font-size: 16px !important; }
+      .pc-dots { gap: 8px !important; }
+      .prescription-paper { width: 95vw !important; padding: 12px 14px !important; font-size: 11px !important; }
+      #Tombol a, #btnGamau { padding: 0 15px !important; min-height: 40px !important; font-size: 12px !important; }
+      .ticket-wrap { width: 92vw !important; }
+      .final-title { font-size: 16px !important; }
+      .final-desc { font-size: 12px !important; }
+    }
+
+    /* ═══════════════════════════════════════════
+       3D ICONIC KOREAN FLORAL BOUQUET (EXACT REFERENCE)
+       ═══════════════════════════════════════════ */
+    .rose-3d-overlay {
+      position: fixed; inset: 0;
+      width: 100vw; height: 100vh; height: 100dvh;
+      z-index: 99999;
+      display: none;
+      opacity: 0;
+      transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+      background: radial-gradient(circle at 50% 40%, #fff5f7 0%, #fde2e4 32%, #fcd5ce 58%, #f8b4c4 85%, #f0a0b0 100%);
+      overflow: hidden;
+      overscroll-behavior: none;
+      touch-action: none;
+      pointer-events: auto;
+    }
+    .rose-3d-overlay.visible {
+      display: block;
+      opacity: 1;
+    }
+
+    #roseCanvasContainer {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      touch-action: none;
+      z-index: 1;
+    }
+
+    .rose-vignette-overlay {
+      position: absolute; inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      background: radial-gradient(ellipse at center, transparent 45%, rgba(248, 180, 196, 0.30) 100%);
+    }
+
+    /* Top Aesthetic Title Above Bouquet */
+    .rose-top-title {
+      position: absolute;
+      top: max(22px, calc(env(safe-area-inset-top) + 16px));
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(90vw, 460px);
+      text-align: center;
+      z-index: 10;
+      pointer-events: none;
+      animation: roseTitleFade 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes roseTitleFade {
+      0%   { opacity: 0; transform: translateX(-50%) translateY(-10px); }
+      100% { opacity: 1; transform: translateX(-50%) translateY(0); }
+    }
+    .rose-top-main {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(34px, 9vw, 52px);
+      font-weight: 700;
+      color: #800f2f;
+      line-height: 1.1;
+      text-shadow: 0 2px 16px rgba(255, 255, 255, 0.9), 0 4px 20px rgba(255, 77, 109, 0.25);
+    }
+    .rose-top-sub {
+      margin-top: 4px;
+      font-family: var(--font-main);
+      font-size: clamp(13px, 3.6vw, 15.5px);
+      font-weight: 700;
+      color: #9e2a4b;
+      letter-spacing: 0.5px;
+      text-shadow: 0 1px 10px rgba(255, 255, 255, 0.85);
+    }
+
+    /* ── Interactive Drag Hint Pill ── */
+    .rose-drag-hint {
+      position: absolute;
+      top: max(106px, calc(env(safe-area-inset-top) + 96px));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(200, 100, 130, 0.22);
+      box-shadow: 0 4px 16px rgba(196, 69, 105, 0.12);
+      color: #781438;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.25px;
+      font-family: var(--font-main);
+      pointer-events: none;
+      opacity: 0.92;
+      animation: hintBob 2.2s ease-in-out infinite;
+    }
+    @keyframes hintFadeIn {
+      to { opacity: 0.92; }
+    }
+    @keyframes hintBob {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(-5px); }
+    }
+
+    #roseCanvasContainer canvas {
+      cursor: grab;
+    }
+    #roseCanvasContainer canvas:active {
+      cursor: grabbing;
+    }
+
+    /* Romantic Iconic Quote Card (Directly Below the Bouquet) */
+    .rose-romantic-card {
+      position: absolute;
+      bottom: max(14px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(30px);
+      width: min(92vw, 380px);
+      padding: 13px 18px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.2px solid rgba(255, 182, 193, 0.7);
+      box-shadow: 0 16px 45px rgba(29, 53, 87, 0.16), 0 0 25px rgba(255, 117, 143, 0.2);
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.85s cubic-bezier(0.34, 1.3, 0.64, 1), transform 0.85s cubic-bezier(0.34, 1.3, 0.64, 1);
+      z-index: 10;
+      font-family: var(--font-main);
+    }
+    .rose-romantic-card.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
+    }
+
+    .rose-quote-line {
+      font-family: 'Courier Prime', 'Georgia', serif;
+      font-style: italic;
+      font-size: clamp(19px, 5.2vw, 22px);
+      letter-spacing: 0.8px;
+      color: #c9184a;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+      margin-bottom: 2px;
+    }
+
+    .rose-quote-tulip {
+      font-size: 20px;
+      margin-bottom: 5px;
+    }
+
+    .rose-card-for {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #1d3557;
+      margin-bottom: 7px;
+    }
+
+    .rose-card-msg {
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1.45;
+      color: #334155;
+      background: rgba(29, 53, 87, 0.04);
+      border-radius: 10px;
+      padding: 6px 10px;
+      margin-bottom: 10px;
+      border: 1px solid rgba(29, 53, 87, 0.08);
+    }
+
+    .rose-card-btn-group {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .btn-rose-claim {
+      flex: 1.2;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #e63946, #c9184a);
+      border: none;
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(230, 57, 70, 0.35);
+      transition: all 0.25s cubic-bezier(0.34, 1.4, 0.64, 1);
+    }
+    .btn-rose-claim:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 8px 22px rgba(230, 57, 70, 0.5);
+    }
+
+    .btn-rose-replay {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 9px 12px;
+      border-radius: 999px;
+      background: rgba(29, 53, 87, 0.06);
+      border: 1.2px solid rgba(29, 53, 87, 0.2);
+      color: #1d3557;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-rose-replay:hover {
+      background: rgba(29, 53, 87, 0.12);
+      transform: translateY(-1px);
+    }
+    .btn-rose-replay:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-1px);
+    }
+
+    /* Floating Shortcut Button to Preview Rose */
+    .btn-floating-rose {
+      position: fixed;
+      left: 18px;
+      bottom: 22px;
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(255, 77, 109, 0.85), rgba(201, 24, 74, 0.9));
+      border: 1.5px solid rgba(255, 255, 255, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      box-shadow: 0 6px 20px rgba(255, 77, 109, 0.45);
+      cursor: pointer;
+      z-index: 45;
+      transition: all 0.3s cubic-bezier(0.34, 1.4, 0.64, 1);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .btn-floating-rose:hover {
+      transform: scale(1.15) rotate(10deg);
+      box-shadow: 0 8px 26px rgba(255, 77, 109, 0.7);
+    }
+
+    /* ═══════════════════════════════════════════
+       HAPPY BIRTHDAY INTRO SCREEN
+    ═══════════════════════════════════════════ */
+    #birthdayScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: linear-gradient(135deg, #fff0f3 0%, #fce4ec 40%, #f8bbd0 70%, #f48fb1 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    #birthdayScreen.hide-bday {
+      opacity: 0;
+      transform: scale(1.06);
+      pointer-events: none;
+    }
+
+    /* Floating hearts background on birthday screen */
+    #birthdayScreen .bday-hearts {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .bday-heart-particle {
+      position: absolute;
+      bottom: -30px;
+      font-size: 18px;
+      animation: bdayHeartRise 4s ease-in-out forwards;
+      opacity: 0;
+    }
+    @keyframes bdayHeartRise {
+      0%   { transform: translateY(0) scale(0.5) rotate(-10deg); opacity: 0; }
+      15%  { opacity: 1; }
+      85%  { opacity: 0.9; }
+      100% { transform: translateY(-110vh) scale(1.1) rotate(15deg); opacity: 0; }
+    }
+
+    /* Title"Happy Birthday" */
+    .bday-title {
+      font-family: 'Dancing Script', cursive, 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(32px, 9vw, 68px);
+      font-weight: 700;
+      color: #c9184a;
+      text-shadow: 0 2px 20px rgba(201,24,74,0.3), 0 0 60px rgba(255,143,163,0.4);
+      margin: 0;
+      line-height: 1.1;
+      text-align: center;
+      animation: bdayTitlePop 0.9s cubic-bezier(0.34, 1.5, 0.64, 1) 0.2s both;
+    }
+    .bday-name {
+      font-family: 'Dancing Script', cursive, 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(44px, 12vw, 88px);
+      font-weight: 700;
+      color: #ff4d6d;
+      text-shadow: 0 4px 30px rgba(255,77,109,0.45), 0 0 80px rgba(255,143,163,0.5);
+      margin: 0;
+      line-height: 1.0;
+      text-align: center;
+      animation: bdayTitlePop 0.9s cubic-bezier(0.34, 1.5, 0.64, 1) 0.5s both;
+    }
+    .bday-emoji-row {
+      font-size: clamp(24px, 6vw, 42px);
+      margin: 10px 0 16px;
+      animation: bdayTitlePop 0.9s cubic-bezier(0.34, 1.5, 0.64, 1) 0.8s both;
+      letter-spacing: 6px;
+    }
+    @keyframes bdayTitlePop {
+      0%   { opacity: 0; transform: scale(0.6) translateY(20px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* Photo Strip / Gallery */
+    .bday-photo-strip {
+      display: flex;
+      gap: 12px;
+      margin: 12px 0 8px;
+      animation: bdayTitlePop 0.9s cubic-bezier(0.34, 1.5, 0.64, 1) 1.0s both;
+      max-width: 95vw;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      z-index: 2;
+    }
+    .bday-photo-frame {
+      width: clamp(84px, 22vw, 125px);
+      height: clamp(84px, 22vw, 125px);
+      border-radius: 18px;
+      border: 3px solid rgba(255,255,255,0.95);
+      box-shadow: 0 8px 24px rgba(201,24,74,0.22), 0 2px 8px rgba(0,0,0,0.12);
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #fce4ec;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s ease;
+    }
+    .bday-photo-frame:hover {
+      transform: scale(1.08) rotate(-1deg);
+      box-shadow: 0 14px 36px rgba(201,24,74,0.36);
+    }
+    .bday-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .bday-photo-placeholder {
+      font-size: 26px;
+      opacity: 0.75;
+      text-align: center;
+      padding: 6px;
+      color: #c9184a;
+      pointer-events: none;
+    }
+    .bday-photo-frame .photo-label {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(201,24,74,0.85) 0%, transparent 100%);
+      color: #fff;
+      font-size: 9px;
+      font-weight: 700;
+      text-align: center;
+      padding: 4px 2px;
+      letter-spacing: 0.5px;
+      pointer-events: none;
+    }
+    .bday-photo-frame .photo-camera-badge {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      font-size: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      pointer-events: none;
+    }
+    .bday-add-btn {
+      width: clamp(74px, 19vw, 105px);
+      height: clamp(74px, 19vw, 105px);
+      border-radius: 18px;
+      border: 2px dashed rgba(201, 24, 74, 0.45);
+      background: rgba(255, 255, 255, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #c9184a;
+      font-size: 11px;
+      font-weight: 700;
+      gap: 4px;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 12px rgba(201, 24, 74, 0.1);
+      z-index: 2;
+    }
+    .bday-add-btn:hover {
+      background: rgba(255, 255, 255, 0.85);
+      border-color: #ff4d6d;
+      transform: scale(1.05);
+    }
+    .bday-photo-hint {
+      font-size: 11.5px;
+      color: #a4133c;
+      font-weight: 600;
+      margin: 4px 0 16px;
+      background: rgba(255, 255, 255, 0.55);
+      padding: 5px 16px;
+      border-radius: 20px;
+      border: 1px solid rgba(201, 24, 74, 0.2);
+      animation: bdayTitlePop 0.9s cubic-bezier(0.34, 1.5, 0.64, 1) 1.2s both;
+      z-index: 2;
+    }
+
+    /*"Ketuk untuk lanjut" CTA */
+    .bday-cta {
+      font-size: 14px;
+      color: #c9184a;
+      font-weight: 600;
+      opacity: 0.85;
+      animation: bdayPulse 1.8s ease-in-out infinite, bdayTitlePop 0.9s cubic-bezier(0.34,1.5,0.64,1) 1.4s both;
+      cursor: pointer;
+      padding: 10px 28px;
+      background: rgba(255,255,255,0.75);
+      border-radius: 50px;
+      border: 2px solid rgba(201,24,74,0.25);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: background 0.2s, transform 0.2s;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      z-index: 2;
+    }
+    .bday-cta:hover { background: rgba(255,255,255,0.92); transform: scale(1.04); }
+    @keyframes bdayPulse {
+      0%, 100% { opacity: 0.80; transform: scale(1); }
+      50%       { opacity: 1.00; transform: scale(1.04); }
+    }
+
+    /* Sparkle stars on birthday screen */
+    .bday-sparkle {
+      position: absolute;
+      pointer-events: none;
+      animation: sparkleFade 2.5s ease-in-out infinite;
+      font-size: 18px;
+    }
+    @keyframes sparkleFade {
+      0%, 100% { opacity: 0; transform: scale(0.5) rotate(0deg); }
+      50%       { opacity: 1; transform: scale(1.3) rotate(180deg); }
+    }
+
+    /* ═══════════════════════════════════════════
+       SLIDE 6: GRAND FINALE BUKET MAWAR 3D
+       ═══════════════════════════════════════════ */
+    .finale-bouquet-card {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(255, 182, 193, 0.45);
+      border-radius: 24px;
+      padding: 24px 20px;
+      text-align: center;
+      max-width: 320px;
+      margin: 0 auto;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35), 0 0 30px rgba(255, 77, 109, 0.25);
+      animation: popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+    .finale-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: #fff;
+      background: linear-gradient(135deg, #ff4d6d, #c9184a);
+      padding: 4px 14px;
+      border-radius: 50px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 12px rgba(201, 24, 74, 0.4);
+    }
+    .finale-title {
+      font-family: 'Dancing Script', cursive, sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: #ffccd5;
+      text-shadow: 0 2px 10px rgba(255, 77, 109, 0.5);
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+    .finale-desc {
+      font-size: 13px;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.92);
+      margin-bottom: 18px;
+    }
+    .finale-btn-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+    }
+    .btn-finale-rose {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px 20px;
+      background: linear-gradient(135deg, #ff4d6d, #a4133c);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      border-radius: 50px;
+      border: 1.5px solid rgba(255, 255, 255, 0.4);
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(255, 77, 109, 0.45);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-finale-rose:hover {
+      transform: scale(1.04);
+      box-shadow: 0 12px 28px rgba(255, 77, 109, 0.6);
+    }
+    .btn-finale-wa {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 10px 18px;
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      font-weight: 600;
+      font-size: 13px;
+      border-radius: 50px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-finale-wa:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+</style>
+</head>
+<body>
+
+  <!-- Audio -->
+  <audio src="barasuara.mp3" id="linkmp3" preload="auto" playsinline style="display:none"></audio>
+
+  <!-- Wallpaper -->
+  <div id="bodyblur">
+    <img src="background.jpg" id="wallpaper" alt=""/>
+</div>
+  <div id="bgVignette"></div>
+  <div id="romanticWarm"></div>
+
+
+  <!-- Floating Cute Vinyl Music Player -->
+  <div class="music-widget" id="musicWidget" onclick="toggleAudio(event)" title="Putar / Jeda Musik">
+    <div class="vinyl-disc" id="vinylDisc">
+      <div class="vinyl-groove"></div>
+      <div class="vinyl-core"><i class="fas fa-music" style="font-size:7px;"></i></div>
+</div>
+</div>
+
+  <!-- Loading -->
+  <div class="overlay" id="loadingOverlay">
+    <div class="loading-dot">
+      <span></span><span></span><span></span>
+</div>
+</div>
+
+  <!-- ═══════════════════════════════
+       INTRO BUTTON (center screen)
+       ═══════════════════════════════ -->
+  <div id="introContainer">
+    <h1 id="introHeader">Happy Birthday Livi 22th</h1>
+    <div class="lovein-wrap">
+      <div class="pulse-ring"></div>
+      <div class="pulse-ring"></div>
+      <div id="loveIn">
+        <div class="lovein-btn">
+          <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='#fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'>
+            <polyline points='20 12 20 22 4 22 4 12'/>
+            <rect x='2' y='7' width='20' height='5'/>
+            <line x1='12' y1='22' x2='12' y2='7'/>
+            <path d='M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z'/>
+            <path d='M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z'/>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <p id="introLabel">Ketuk untuk buka pesan</p>
+  </div>
+
+  <!-- Passcode Screen (3 Simple Math Questions) -->
+  <div id="passcodeScreen">
+    <div class="pc-card">
+      <div class="pc-title" id="pcTitle">Pertanyaan 1 / 3</div>
+      <div class="pc-question" id="pcQuestion" style="font-size: clamp(20px, 5.8vw, 26px); font-weight: 800; letter-spacing: 1px;"></div>
+      <div class="pc-dots" id="pcDots"></div>
+      <div class="pc-pad">
+        <button class="pc-key" onclick="pcInput('1')">1</button>
+        <button class="pc-key" onclick="pcInput('2')">2</button>
+        <button class="pc-key" onclick="pcInput('3')">3</button>
+        <button class="pc-key" onclick="pcInput('4')">4</button>
+        <button class="pc-key" onclick="pcInput('5')">5</button>
+        <button class="pc-key" onclick="pcInput('6')">6</button>
+        <button class="pc-key" onclick="pcInput('7')">7</button>
+        <button class="pc-key" onclick="pcInput('8')">8</button>
+        <button class="pc-key" onclick="pcInput('9')">9</button>
+        <button class="pc-key key-action" onclick="pcClear()">C</button>
+        <button class="pc-key" onclick="pcInput('0')">0</button>
+        <button class="pc-key key-action" onclick="pcDelete()">⌫</button>
+</div>
+      <button class="pc-open-btn" id="pcOpenBtn" onclick="pcSubmit()" disabled>
+        OPEN
+</button>
+</div>
+</div>
+
+
+  <!-- ═══════════════════════════════
+       MAIN CONTENT
+       ═══════════════════════════════ -->
+  <div id="Content">
+
+    <!-- Sticker & Interactive Mascot -->
+    <div class="sticker-wrap" id="stickerWrap" onclick="tepukBeruang(event)" title="pencet beruang gemoy ini!">
+      <div class="bear-bubble" id="bearBubble">
+        <span id="bubbleText">Happy 22nd Birthday Livi!</span>
+</div>
+      <img src="peachhello.gif"   id="fotostiker"  alt=""/>
+      <img src="bwa.gif"  id="fotostiker1" alt=""/>
+      <img src="ngumpet.gif" id="fotostiker2" alt=""/>
+      <img src="bwa.gif" id="fotostiker3" alt=""/>
+      <img src="bwa.gif"   id="fotostiker4" alt=""/>
+      <span class="bear-tap-hint" id="bearTapHint">pencet beruang gemoy ini!</span>
+</div>
+
+    <!-- Slide Carousel -->
+    <div id="slideWrapper">
+      <div id="pergeseran">
+
+        <!-- Slide 1 -->
+        <div class="slide-card" id="slide1">
+          <p class="slide-title" id="title1"></p>
+          <p class="slide-text" id="text1"></p>
+          <div class="slide-arrows" id="arrows1" style="opacity: 0; transition: opacity 0.5s ease;">&gt;&gt;&gt;</div>
+</div>
+
+        <!-- Slide 2 -->
+        <div class="slide-card" id="slide2">
+          <p class="slide-title" id="title2"></p>
+          <p class="slide-text" id="text2"></p>
+          <div class="slide-arrows" id="arrows2" style="opacity: 0; transition: opacity 0.5s ease;">&gt;&gt;&gt;</div>
+</div>
+
+        <!-- Slide 3 -->
+        <div class="slide-card" id="slide3">
+          <p class="slide-title" id="title3"></p>
+          <p class="slide-text" id="text3"></p>
+          <div class="slide-arrows" id="arrows3" style="opacity: 0; transition: opacity 0.5s ease;">&gt;&gt;&gt;</div>
+</div>
+
+        <!-- Slide 4: Amplop — tanpa card background -->
+        <div class="slide-card" id="slide4">
+          <!-- Label romantis -->
+          <div id="envForLabel">
+            <span id="envForLabelText"></span>
+</div>
+
+          <div class="envelope-scene">
+
+            <!-- Amplop Mewah -->
+            <div class="envelope" id="prescriptionEnvelope">
+              <div class="env-flap"></div>
+              <div class="env-pocket"></div>
+              <div class="wax-seal" id="waxSeal"><i class="fas fa-gift" style="color:#fff;font-size:18px;"></i></div>
+              <div class="env-label"> pencet amplopnya Livi</div>
+</div>
+
+            <!-- Kertas Resep (muncul langsung di depan amplop) -->
+            <div class="prescription-paper" id="prescriptionPaper" onclick="toggleRxZoom(event)" title="Ketuk untuk zoom / perkecil kartu">
+              <div class="rx-header">
+                <div>
+                  <div class="rx-title-text">KARTU HARAPAN ULANG TAHUN</div>
+                  <div class="rx-clinic">Edisi Spesial Ulang Tahun Ke-22! Sweet 22ND</div>
+                </div>
+                <div class="rx-stamp-valid">HAPPY 22ND</div>
+              </div>
+              <div class="rx-symbol">R/</div>
+              <div class="rx-body">
+                <div class="rx-item"><b>Kesehatan &amp; Kebahagiaan</b> — seumur hidup.</div>
+                <div class="rx-item"><b>Kelancaran Studi &amp; Target</b> — (semoga lancar sampai seterusnya).</div>
+                <div class="rx-item"><b>Ketenangan &amp; Semangat</b> — istirahat saat merasa lelah.</div>
+                <div class="rx-item"><b>Hal-Hal Baik</b> — selalu buat km Livi.</div>
+                <div class="rx-highlight-wish">Semangat kamu ujian praktikum Rabu yaa! You are doing great!</div>
+              </div>
+              <div class="rx-footer">
+                <div class="rx-footer-row">
+                  <span class="rx-side-effect">*Efek samping: Bahagia di umur ke-22</span>
+                  <span class="rx-patient">Pro: Livi</span>
+                </div>
+                <div class="rx-signature">
+                  <span>Selamat Ulang Tahun ke-22, Livi</span>
+                </div>
+              </div>
+              <div class="rx-zoom-hint">Ketuk kartu untuk zoom</div>
+            </div>
+
+</div>
+          <!-- Petunjuk Swipe Lembut dipindahkan keluar ke #Content agar tidak terpotong transform slide -->
+</div>
+
+        <!-- Slide 5: Pertanyaan Yakin / Ragu -->
+        <div class="slide-card" id="slide5">
+          <p class="slide-title" id="title5"></p>
+          <p class="slide-text" id="teksPertanyaan"></p>
+</div>
+
+        <!-- Slide 6: Grand Finale - Buket Mawar 3D Livi -->
+        <div class="slide-card" id="slide6">
+          <div class="finale-bouquet-card">
+            <div class="finale-badge">HAPPY 22ND BIRTHDAY LIVI</div>
+            <h3 class="finale-title">Buket Bunga Mekar Untukmu</h3>
+            <p class="finale-desc">
+              Sebuah buket mawar spesial yang mekar khusus untuk merayakan ulang tahun Livi yang ke-22. Semoga tahun ini penuh kebahagiaan!</p>
+            <div class="finale-btn-wrap">
+              <button type="button" class="btn-finale-rose" onclick="openRose3DExperience()">
+                <span>Buka Buket Bunga Mawar</span>
+</button>
+</div>
+</div>
+</div>
+
+</div><!-- #slideWrapper -->
+
+    <!-- Slide Pagination Dots -->
+    <div class="slide-dots" id="slideDots">
+      <span class="s-dot active" id="sDot0"></span>
+      <span class="s-dot" id="sDot1"></span>
+      <span class="s-dot" id="sDot2"></span>
+      <span class="s-dot" id="sDot3"></span>
+</div>
+
+    <!-- Petunjuk Swipe dipindahkan ke body agar fixed di bawah layar & tidak overlapping -->
+
+    <!-- Buttons -->
+    <div id="Tombol">
+      <a id="btnGeser"  onclick="geserSlide()"><b>Lanjut</b></a>
+      <a id="btnMau"    onclick="terima()" class="sembunyi"><b>Siap, buka!</b></a>
+      <a id="btnGamau" class="sembunyi"
+         onclick="pindahEngga(event)">Nanti dulu</a>
+      <a id="btnWA"     onclick="terbangkanSurat()" class="sembunyi">Terbangkan Surat Semangat</a>
+</div>
+
+</div><!-- #Content -->
+
+  <!-- Horizontal 3D Origami Paper Airplane -->
+  <div id="paperAirplane">
+    <div class="airplane-wrapper">
+      <svg viewBox="0 0 160 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- Streamer Gradient -->
+          <linearGradient id="streamerGrad" x1="100%" y1="0%" x2="0%" y2="0%">
+            <stop offset="0%" stop-color="#ff758f" stop-opacity="0.9"/>
+            <stop offset="50%" stop-color="#ffccd5" stop-opacity="0.5"/>
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+</linearGradient>
+
+          <!-- Near Wing Top Highlight -->
+          <linearGradient id="planeWingTop" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fff0f3"/>
+            <stop offset="40%" stop-color="#ffccd5"/>
+            <stop offset="100%" stop-color="#ff8fa3"/>
+</linearGradient>
+
+          <!-- Far Wing (Upper Perspective Crease) -->
+          <linearGradient id="planeWingFar" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ff8fa3"/>
+            <stop offset="100%" stop-color="#c9184a"/>
+</linearGradient>
+
+          <!-- Keel / Bottom Body 3D Volume -->
+          <linearGradient id="planeKeel" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#590d22"/>
+            <stop offset="50%" stop-color="#800f2f"/>
+            <stop offset="100%" stop-color="#a4133c"/>
+</linearGradient>
+
+          <!-- Soft Wing Sheen Overlay -->
+          <linearGradient id="planeSheen" x1="20%" y1="0%" x2="80%" y2="100%">
+            <stop offset="0%" stop-color="rgba(255,255,255,0.7)"/>
+            <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+</linearGradient>
+</defs>
+
+        <!-- Trailing Wind Streamers / Slipstream Ribbons attached directly to plane tail -->
+        <g class="plane-streamer">
+          <path d="M 18,8 C -15,7 -45,10 -85,8" stroke="url(#streamerGrad)" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M 40,40 C 5,40 -25,38 -75,41" stroke="url(#streamerGrad)" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M 32,62 C 5,64 -20,60 -65,63" stroke="url(#streamerGrad)" stroke-width="2.0" stroke-linecap="round"/>
+</g>
+
+        <!-- Far Wing (Upper Back) -->
+        <polygon points="152,40 28,20 40,40" fill="url(#planeWingFar)"/>
+
+        <!-- Keel / Underside 3D Fold (Bottom Handle) -->
+        <polygon points="152,40 40,40 32,62" fill="url(#planeKeel)"/>
+
+        <!-- Near Main Wing (Front/Top) -->
+        <polygon points="152,40 18,8 40,40" fill="url(#planeWingTop)"/>
+        <polygon points="152,40 18,8 40,40" fill="url(#planeSheen)"/>
+
+        <!-- Crisp Crease & Edge Lines -->
+        <!-- Center Spine -->
+        <line x1="40" y1="40" x2="152" y2="40" stroke="rgba(255,77,109,0.9)" stroke-width="1.5" stroke-linecap="round"/>
+        <!-- Near Wing Leading Edge -->
+        <line x1="152" y1="40" x2="18" y2="8" stroke="rgba(255,255,255,0.8)" stroke-width="1.3"/>
+        <!-- Far Wing Leading Edge -->
+        <line x1="152" y1="40" x2="28" y2="20" stroke="rgba(255,182,193,0.6)" stroke-width="1.1"/>
+        <!-- Keel Bottom Fold Line -->
+        <line x1="152" y1="40" x2="32" y2="62" stroke="rgba(89,13,34,0.7)" stroke-width="1.2"/>
+        <!-- Trailing Edges -->
+        <line x1="18" y1="8" x2="40" y2="40" stroke="rgba(0,0,0,0.15)" stroke-width="1"/>
+        <line x1="28" y1="20" x2="40" y2="40" stroke="rgba(0,0,0,0.2)" stroke-width="1"/>
+
+        <!-- Heart Decal on Main Wing -->
+        <path d="M 68,22 C 68,19 64,17 61,20 C 58,17 54,19 54,22 C 54,26 61,31 61,31 C 61,31 68,26 68,22 Z" fill="#ffffff" opacity="0.92"/>
+</svg>
+</div>
+</div>
+
+  <!-- ══════════════════════════════════════════════════════════
+       3D REALISTIC PINK ROSE BLOOMING & LUXURY BOUQUET OVERLAY
+       ══════════════════════════════════════════════════════════ -->
+  <div id="rose3DOverlay" class="rose-3d-overlay">
+    <!-- Three.js WebGL Canvas Container -->
+    <div id="roseCanvasContainer"></div>
+
+    <!-- Ambient Vignette & Romantic Glow -->
+    <div class="rose-vignette-overlay"></div>
+
+    <!-- Aesthetic Title Above Bouquet -->
+    <div class="rose-top-title">
+      <div class="rose-top-main">You are pretty</div>
+      <div class="rose-top-sub">Semangat ujiannya kamu</div>
+    </div>
+
+    <!-- Interactive Drag Hint -->
+    <div id="roseDragHint" class="rose-drag-hint">
+      <span>Drag untuk liat bucket</span>
+</div>
+
+    <!-- Romantic Climax Card (Slides up when bouquet completes its bloom) -->
+    <div id="roseRomanticCard" class="rose-romantic-card">
+      <div class="rose-quote-line">happy 22nd birthday</div>
+      
+      <p class="rose-card-for">Selamat Ulang Tahun ke-22, Livi</p>
+      <div class="rose-card-msg">
+        "i'm so happy can meet with U and hope can meet with u again! Semoga hari ulang tahunmu seindah bunga-bunga ini, penuh kebahagiaan, kesehatan, dan semangat untuk ujiannya!"
+</div>
+      <div class="rose-card-btn-group">
+        <button type="button" class="btn-rose-replay" onclick="replayRose3DExperience()">
+          <span> Mekar Lagi</span>
+</button>
+        <button type="button" class="btn-rose-replay" onclick="closeRose3DExperience()" style="background: linear-gradient(135deg, rgba(255,77,109,0.18), rgba(201,24,74,0.12)); border-color: rgba(201,24,74,0.3);">
+          <span> Tutup</span>
+</button>
+</div>
+</div>
+</div>
+
+  <script>
+    /* ═══════════════════════════════════════════
+       CONFIG
+       ═══════════════════════════════════════════ */
+    const NOMORHP         ="628xxxxxxxxxx"; // Ganti dengan nomor WhatsApp kamu
+    const PESANWA         = "Makasih banyak ya ucapan ulang tahun ke-22 dan buket bunga mawarnya, cantik banget!";
+    const ROBLOX_USER_ID  ="9109600595";
+    const ROBLOX_USERNAME ="MeepoZs";
+    const ROBLOX_DISPLAY  ="kartoyono";
+    const ROBLOX_URL      ="https://www.roblox.com/users/9109600595/profile";
+    const PESAN_KLAIM     ="ututututu lucunyaaa makasii yaa!";
+    const REFF_TIME       = 174;
+
+    /* ═══════════════════════════════════════════
+       DOM REFS
+       ═══════════════════════════════════════════ */
+    const body          = document.body;
+    const loadingEl     = document.getElementById("loadingOverlay");
+    const introEl       = document.getElementById("introContainer");
+    const contentEl     = document.getElementById("Content");
+    const stickerEl     = document.getElementById("fotostiker");
+    const pergeseranEl  = document.getElementById("pergeseran");
+    const TombolEl      = document.getElementById("Tombol");
+    const envBox        = document.getElementById("prescriptionEnvelope");
+    const paperPeek     = document.getElementById("prescriptionPaper");
+    const btnGeser      = document.getElementById("btnGeser");
+    const btnMau        = document.getElementById("btnMau");
+    const btnGamau      = document.getElementById("btnGamau");
+    const btnWA         = document.getElementById("btnWA");
+
+    const stickers = [
+      document.getElementById("fotostiker"),
+      document.getElementById("fotostiker1"),
+      document.getElementById("fotostiker2"),
+      document.getElementById("fotostiker3"),
+      document.getElementById("fotostiker4"),
+    ];
+
+    /* ═══════════════════════════════════════════
+       STATE & AUDIO CONTROLLER (KHUSUS REFF SAJA)
+       ═══════════════════════════════════════════ */
+    const audio          = document.getElementById("linkmp3");
+    if (audio) {
+      audio.volume       = 0.5;
+      audio.loop         = true;
+
+      // Set posisi awal langsung di bagian REFF (138 detik) sedini mungkin
+      const setInitialReff = () => {
+        try {
+          if (audio.currentTime < REFF_TIME) {
+            audio.currentTime = REFF_TIME;
+          }
+        } catch (e) {}
+      };
+
+      if (audio.readyState >= 1) {
+        setInitialReff();
+      } else {
+        audio.addEventListener("loadedmetadata", setInitialReff, { once: true });
+        audio.addEventListener("canplay", setInitialReff, { once: true });
+      }
+    }
+    let hujanInterval;
+    let slideIndex       = 0;
+    let envelopeState    = 0; // 0=closed 1=peek 2=full
+    let tolakCount       = 0;
+    let terimaCount      = 0;
+
+    const swals = Swal.mixin({
+      allowOutsideClick: false,
+      cancelButtonColor: '#ff4d6d',
+    });
+
+    // Sinkronisasi status animasi piringan musik vinyl
+    function updateDiscState() {
+      const disc = document.getElementById("vinylDisc");
+      if (!disc) return;
+      if (audio && !audio.paused) {
+        disc.classList.remove("paused");
+      } else {
+        disc.classList.add("paused");
+      }
+    }
+
+    if (audio) {
+      audio.addEventListener("play", updateDiscState);
+      audio.addEventListener("pause", updateDiscState);
+      audio.addEventListener("playing", updateDiscState);
+      audio.addEventListener("waiting", () => {});
+    }
+
+    // Fungsi pemutar audio aman — mulai di bagian REFF jika belum mulai, dan tidak mengulang jika sudah berputar
+    function playMusicSafe() {
+      if (!audio) return;
+      try {
+        if (audio.currentTime < REFF_TIME - 1) {
+          audio.currentTime = REFF_TIME;
+        }
+      } catch (e) {}
+
+      if (audio.paused) {
+        const p = audio.play();
+        if (p !== undefined) {
+          p.then(() => {
+            updateDiscState();
+          }).catch((err) => {
+            console.warn("Audio autoplay blocked by browser until user gesture:", err);
+            updateDiscState();
+          });
+        }
+      } else {
+        updateDiscState();
+      }
+    }
+
+    // Bantuan pembuka kunci audio jika ada ketukan di mana saja
+    function globalAudioUnlock() {
+      if (audio && audio.paused && (introEl.style.display ==="none" || contentEl.style.display ==="flex")) {
+        playMusicSafe();
+      }
+    }
+    document.addEventListener("click", globalAudioUnlock, { passive: true });
+    document.addEventListener("touchstart", globalAudioUnlock, { passive: true });
+
+    /* ═══════════════════════════════════════════
+       LOADING → INTRO
+       ═══════════════════════════════════════════ */
+    setTimeout(() => {
+      loadingEl.style.opacity ="0";
+      setTimeout(() => loadingEl.style.display ="none", 500);
+    }, 700);
+
+    /* ═══════════════════════════════════════════
+       MATH PASSCODE (3 SIMPLE QUESTIONS)
+       ═══════════════════════════════════════════ */
+    const passcodeScreenEl = document.getElementById("passcodeScreen");
+    let   pcValue          = "";
+    let   mathStep         = 0;
+
+    function buildMathQuestions() {
+      const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+      const a1 = randInt(2, 15), b1 = randInt(2, 15);
+      const a2 = randInt(10, 24), b2 = randInt(2, 9);
+      const a3 = randInt(2, 9), b3 = randInt(2, 9);
+      return [
+        { q: `${a1} + ${b1} = ?`, a: String(a1 + b1) },
+        { q: `${a2} - ${b2} = ?`, a: String(a2 - b2) },
+        { q: `${a3} × ${b3} = ?`, a: String(a3 * b3) }
+      ];
+    }
+
+    const mathQuestions = buildMathQuestions();
+
+    function renderMathQuestion() {
+      const item = mathQuestions[mathStep];
+      const titleEl = document.getElementById("pcTitle");
+      const qEl     = document.getElementById("pcQuestion");
+      const dotsEl  = document.getElementById("pcDots");
+      if (titleEl) titleEl.textContent = `Pertanyaan ${mathStep + 1} / ${mathQuestions.length}`;
+      if (qEl) qEl.textContent = item.q;
+      if (dotsEl) {
+        dotsEl.innerHTML = "";
+        for (let i = 0; i < item.a.length; i++) {
+          const dot = document.createElement("div");
+          dot.className = "pc-dot";
+          dot.id = "dot" + i;
+          dotsEl.appendChild(dot);
+        }
+      }
+      pcValue = "";
+      const openBtn = document.getElementById("pcOpenBtn");
+      if (openBtn) openBtn.disabled = true;
+    }
+
+    renderMathQuestion();
+
+    // Pencet tombol hati → putar lagu langsung & tampilkan soal matematika
+    document.getElementById("loveIn").onclick = function () {
+      // Putar lagu langsung saat interaksi pertama user (User Gesture murni)
+      playMusicSafe();
+
+      // Tampilkan widget musik piringan lucu di kanan atas
+      const musicWidget = document.getElementById("musicWidget");
+      if (musicWidget) musicWidget.style.display = "flex";
+      startMusicNotes();
+
+      // Hide intro
+      introEl.style.opacity   = "0";
+      introEl.style.transform = "translate(-50%, -56%) scale(0.8)";
+      setTimeout(() => introEl.style.display = "none", 600);
+
+      // Show math passcode screen
+      renderMathQuestion();
+      passcodeScreenEl.style.display = "flex";
+      requestAnimationFrame(() => {
+        passcodeScreenEl.style.opacity = "1";
+      });
+    };
+
+    // Input digit
+    function pcInput(digit) {
+      const targetLen = mathQuestions[mathStep].a.length;
+      if (pcValue.length >= targetLen) return;
+      pcValue += digit;
+
+      // Pastikan lagu tetap memutar pada setiap sentuhan jika sempat dijeda browser
+      if (audio && audio.paused) {
+        playMusicSafe();
+      }
+
+      // Update dot indicator — tampilkan angka yang diketik
+      const dot = document.getElementById("dot" + (pcValue.length - 1));
+      if (dot) {
+        dot.textContent = digit;
+        dot.classList.add("filled");
+      }
+
+      // Animate pressed key
+      document.querySelectorAll(".pc-key").forEach(k => {
+        if (k.textContent.trim() === digit) {
+          k.classList.add("pressed");
+          setTimeout(() => k.classList.remove("pressed"), 150);
+        }
+      });
+
+      document.getElementById("pcOpenBtn").disabled = (pcValue.length < targetLen);
+      if (pcValue.length === targetLen) setTimeout(pcSubmit, 240);
+    }
+
+    // Delete last digit
+    function pcDelete() {
+      if (!pcValue.length) return;
+      pcValue = pcValue.slice(0, -1);
+      const dot = document.getElementById("dot" + pcValue.length);
+      if (dot) {
+        dot.textContent = "";
+        dot.classList.remove("filled");
+      }
+      document.getElementById("pcOpenBtn").disabled = true;
+    }
+
+    // Clear all
+    function pcClear() {
+      const targetLen = mathQuestions[mathStep].a.length;
+      pcValue = "";
+      for (let i = 0; i < targetLen; i++) {
+        const d = document.getElementById("dot" + i);
+        if (d) {
+          d.textContent = "";
+          d.classList.remove("filled");
+        }
+      }
+      document.getElementById("pcOpenBtn").disabled = true;
+    }
+
+    // Submit answer
+    function pcSubmit() {
+      const expected = mathQuestions[mathStep].a;
+      if (pcValue !== expected) {
+        // Shake numpad
+        const card = document.querySelector(".pc-card");
+        if (card) {
+          card.classList.remove("pc-shake");
+          void card.offsetWidth;
+          card.classList.add("pc-shake");
+        }
+
+        // Clear input
+        pcClear();
+
+        swals.fire({
+          imageUrl: "ngumpet.gif",
+          imageWidth: 95,
+          imageHeight: 95,
+          imageAlt: "Beruang Lucu",
+          title: "Jawaban kurang tepat",
+          html: "Coba hitung lagi pelan-pelan ya Livi.",
+          confirmButtonText: "Coba Lagi",
+        });
+
+        return;
+      }
+
+      // Jika masih ada pertanyaan berikutnya, lanjut ke soal berikutnya
+      if (mathStep < mathQuestions.length - 1) {
+        mathStep++;
+        renderMathQuestion();
+        return;
+      }
+
+      // Semua 3 pertanyaan benar! Masuk ke ucapan
+      passcodeScreenEl.style.opacity ="0";
+      setTimeout(() => {
+        passcodeScreenEl.style.display ="none";
+        showMainContent();
+      }, 450);
+    }
+
+    /* ═══════════════════════════════════════════
+       TAP-ACCELERATED ROMANTIC TYPEWRITER ENGINE
+       ═══════════════════════════════════════════ */
+    const TypingController = {
+      isTyping: false,
+      speedMultiplier: 1,
+      currentTimer: null,
+      fastFinishFn: null,
+
+      speedUpOrFinish() {
+        if (!this.isTyping) return;
+        if (this.speedMultiplier === 1) {
+          // 1st click/tap: Speed up 5x!
+          this.speedMultiplier = 5;
+        } else {
+          // 2nd click/tap: Complete immediately!
+          if (typeof this.fastFinishFn ==="function") {
+            const fn = this.fastFinishFn;
+            this.fastFinishFn = null;
+            fn();
+          }
+        }
+      },
+
+      reset() {
+        if (this.currentTimer) clearTimeout(this.currentTimer);
+        this.currentTimer = null;
+        this.isTyping = false;
+        this.speedMultiplier = 1;
+        this.fastFinishFn = null;
+      }
+    };
+
+    function typeRomanticString(element, text, baseSpeed = 26, onComplete) {
+      if (!element) {
+        if (typeof onComplete ==="function") onComplete();
+        return;
+      }
+      TypingController.reset();
+      TypingController.isTyping = true;
+      element.innerHTML ="";
+
+      // Gunakan single container dan single text node agar TIDAK terjadi layout thrashing / sub-pixel jitter
+      const textContainer = document.createElement("span");
+      textContainer.className ="typing-stream";
+      element.appendChild(textContainer);
+
+      const cursorSpan = document.createElement("span");
+      cursorSpan.className ="ti-cursor";
+      cursorSpan.textContent ="|";
+      element.appendChild(cursorSpan);
+
+      const chars = Array.from(text);
+      let charIdx = 0;
+      let buffer ="";
+
+      function nextChar() {
+        if (charIdx < chars.length) {
+          const char = chars[charIdx];
+          charIdx++;
+
+          if (char ==="\n") {
+            buffer +="<br>";
+          } else {
+            // Escape HTML characters safely
+            if (char ==="<") buffer +="&lt;";
+            else if (char ===">") buffer +="&gt;";
+            else if (char ==="&") buffer +="&amp;";
+            else buffer += char;
+          }
+          textContainer.innerHTML = buffer;
+
+          // Hitung jeda ritmik alami: huruf biasa mengalir halus, jeda manis di tanda baca
+          let charDelay = baseSpeed;
+          if (char ==="," || char ==="—" || char ==="-") {
+            charDelay = Math.round(baseSpeed * 2.2);
+          } else if (char ==="." || char ==="!" || char ==="?") {
+            charDelay = Math.round(baseSpeed * 2.8);
+          } else if (char ===" ") {
+            charDelay = Math.round(baseSpeed * 1.15);
+          }
+
+          const delay = Math.max(5, Math.floor(charDelay / TypingController.speedMultiplier));
+          TypingController.currentTimer = setTimeout(nextChar, delay);
+        } else {
+          cursorSpan.remove();
+          TypingController.isTyping = false;
+          TypingController.currentTimer = null;
+          if (typeof onComplete ==="function") onComplete();
+        }
+      }
+
+      nextChar();
+    }
+
+    function resetPilihanButtons(force = false) {
+      const btnMau   = document.getElementById("btnMau");
+      const btnGamau = document.getElementById("btnGamau");
+      const tombolEl = document.getElementById("Tombol");
+
+      if (tombolEl) {
+        tombolEl.style.opacity ="1";
+        tombolEl.style.transform ="none";
+        tombolEl.style.display ="flex";
+      }
+
+      if (btnMau) {
+        if (!force && enggaCount > 0) {
+          btnMau.style.display ="inline-flex";
+          btnMau.classList.remove("sembunyi");
+        } else {
+          btnMau.style.display ="none";
+          btnMau.classList.add("sembunyi");
+        }
+      }
+
+      if (btnGamau) {
+        // Hanya reset posisi & teks jika force = true atau belum disentuh (enggaCount === 0)
+        if (force || enggaCount === 0) {
+          enggaCount = 0;
+          if (tombolEl && btnGamau.parentElement !== tombolEl) {
+            tombolEl.appendChild(btnGamau);
+          }
+          btnGamau.style.position ="";
+          btnGamau.style.left ="";
+          btnGamau.style.top ="";
+          btnGamau.style.transform ="";
+          btnGamau.style.zIndex ="";
+          btnGamau.style.margin ="";
+          btnGamau.style.visibility ="visible";
+          btnGamau.style.opacity ="1";
+          btnGamau.style.display ="inline-flex";
+          btnGamau.classList.remove("sembunyi");
+          btnGamau.innerHTML ="Nanti dulu";
+        }
+      }
+    }
+
+    function completeSlideText(idx) {
+      TypingController.reset();
+      if (idx === 0) {
+        const t1 = document.getElementById("title1");
+        const m1 = document.getElementById("text1");
+        const e1 = document.getElementById("ecg1");
+        const a1 = document.getElementById("arrows1");
+        if (t1) t1.innerHTML ="pagii Livi, Happy birthday ke-22 kamu!. maaf telat yaa ngucapinnya";
+        if (m1) m1.innerHTML ="Selamat bertambah umur yaa,semoga kamu lancar ujiannya hari Rabu dan dapat nilai tertinggi di angkatan!, im proud of u";
+        if (e1) e1.style.opacity ="1";
+        if (a1) a1.style.opacity ="1";
+      } else if (idx === 1) {
+        const t2 = document.getElementById("title2");
+        const m2 = document.getElementById("text2");
+        const a2 = document.getElementById("arrows2");
+        if (t2) t2.innerHTML ="Semangat Terus yaa Livii!";
+        if (m2) m2.innerHTML ="kalau ada yang kesulitan, jangan ragu buat minta ya, aku siap bantu semampuku!";
+        if (a2) a2.style.opacity ="1";
+      } else if (idx === 2) {
+        const t3 = document.getElementById("title3");
+        const m3 = document.getElementById("text3");
+        const a3 = document.getElementById("arrows3");
+        if (t3) t3.innerHTML ="Jaga Kesehatan yaa Livii, jangan begadangg kamu. Istirahat yang cukup yaa";
+        if (m3) m3.innerHTML ="Jangan lupa istirahat & makan teratur yaa biar kamu nggk sakit. U can do it your exam, pasti bagus aamiin";
+        if (a3) a3.style.opacity ="1";
+      } else if (idx === 3) {
+        const el = document.getElementById("envForLabelText");
+        if (el) el.innerHTML ="kartu ucapan spesial ulang tahun ke-22";
+      } else if (idx === 4) {
+        const t5 = document.getElementById("title5");
+        const q5 = document.getElementById("teksPertanyaan");
+        if (t5) t5.innerHTML ="Semangatt liviii, semoga ujiannya lancar yaa!";
+        if (q5) q5.innerHTML ="lihat kejutan ulang tahun?";
+        resetPilihanButtons(false);
+      }
+    }
+
+    const slideTyped = {};
+
+    function playSlideTyping(idx) {
+      if (slideTyped[idx]) {
+        completeSlideText(idx);
+        return;
+      }
+      slideTyped[idx] = true;
+      TypingController.reset();
+
+      if (idx === 0) {
+        const titleEl = document.getElementById("title1");
+        const textEl  = document.getElementById("text1");
+        const ecgEl   = document.getElementById("ecg1");
+        const arrowEl = document.getElementById("arrows1");
+        if (!titleEl || !textEl) return;
+
+        if (ecgEl) ecgEl.style.opacity ="0";
+        if (arrowEl) arrowEl.style.opacity ="0";
+
+        const finishAll = () => {
+          completeSlideText(0);
+        };
+        TypingController.fastFinishFn = finishAll;
+
+        typeRomanticString(titleEl,"pagii Livi, Happy birthday kamu!. maaf telat yaa ngucapinnya", 42, () => {
+          if (ecgEl) ecgEl.style.opacity ="1";
+          TypingController.fastFinishFn = finishAll;
+          typeRomanticString(textEl,"Selamat bertambah umur yaa,semoga kamu lancar ujiannya hari Rabu dan dapat nilai tertinggi di angkatan!, im proud of u", 36, () => {
+            if (arrowEl) arrowEl.style.opacity ="1";
+          });
+        });
+
+      } else if (idx === 1) {
+        const titleEl = document.getElementById("title2");
+        const textEl  = document.getElementById("text2");
+        const arrowEl = document.getElementById("arrows2");
+        if (!titleEl || !textEl) return;
+        if (arrowEl) arrowEl.style.opacity ="0";
+
+        const finishAll = () => {
+          completeSlideText(1);
+        };
+        TypingController.fastFinishFn = finishAll;
+
+        typeRomanticString(titleEl,"Semangat Terus yaa Livii!", 42, () => {
+          TypingController.fastFinishFn = finishAll;
+          typeRomanticString(textEl,"kalau ada yang kesulitan, jangan ragu buat minta tolong ya, aku bantu semampuku!", 36, () => {
+            if (arrowEl) arrowEl.style.opacity ="1";
+          });
+        });
+
+      } else if (idx === 2) {
+        const titleEl = document.getElementById("title3");
+        const textEl  = document.getElementById("text3");
+        const arrowEl = document.getElementById("arrows3");
+        if (!titleEl || !textEl) return;
+        if (arrowEl) arrowEl.style.opacity ="0";
+
+        const finishAll = () => {
+          completeSlideText(2);
+        };
+        TypingController.fastFinishFn = finishAll;
+
+        typeRomanticString(titleEl,"Jaga Kesehatan yaa Livii, jangan begadangg kamu. Istirahat yang cukup yaa", 42, () => {
+          TypingController.fastFinishFn = finishAll;
+          typeRomanticString(textEl,"Jangan lupa istirahat & makan teratur yaa biar kamu nggk sakit. U can do it your exam, pasti bagus aamiin", 36, () => {
+            if (arrowEl) arrowEl.style.opacity ="1";
+          });
+        });
+
+      } else if (idx === 3) {
+        const labelEl = document.getElementById("envForLabelText");
+        if (!labelEl) return;
+        TypingController.fastFinishFn = () => {
+          completeSlideText(3);
+        };
+        typeRomanticString(labelEl,"Kartu ulang tahun ke-22 untuk livi", 48, () => {});
+
+      } else if (idx === 4) {
+        const titleEl = document.getElementById("title5");
+        const textEl  = document.getElementById("teksPertanyaan");
+        if (!titleEl || !textEl) return;
+
+        resetPilihanButtons(true);
+
+        const finishAll = () => {
+          completeSlideText(4);
+        };
+        TypingController.fastFinishFn = finishAll;
+
+        typeRomanticString(titleEl,"Itu resep buat kamu di tahun 22 ini HAHAHA", 42, () => {
+          TypingController.fastFinishFn = finishAll;
+          typeRomanticString(textEl,"Siap lihat kejutan ulang tahun terakhir buat kamu?", 36, () => {
+            resetPilihanButtons(false);
+          });
+        });
+      }
+    }
+
+    // Tampilkan konten utama setelah passcode benar
+    function showMainContent() {
+      playMusicSafe();
+
+      contentEl.style.display ="flex";
+      requestAnimationFrame(() => {
+        contentEl.style.opacity ="1";
+        const slides = pergeseranEl.children;
+        if (slides[0]) slides[0].classList.add("slide-enter");
+        stickers[0].style.display ="block";
+        setTimeout(() => {
+          stickers[0].style.opacity   ="1";
+          stickers[0].style.transform ="scale(1)";
+        }, 100);
+        TombolEl.style.opacity   ="1";
+        TombolEl.style.transform ="scale(1)";
+      });
+
+      hujanInterval = setInterval(() => buatHati('santai'), 480);
+
+      // Mulai efek ketik romantis perlahan di slide pertama
+      setTimeout(() => {
+        playSlideTyping(0);
+      }, 350);
+
+      // Tampilkan widget piringan musik lucu
+      const musicWidget = document.getElementById("musicWidget");
+      if (musicWidget) musicWidget.style.display ="flex";
+      startMusicNotes();
+      updateDiscState();
+    }
+
+    /* ═══════════════════════════════════════════
+       SLIDE NAVIGATION (transform-based)
+       ═══════════════════════════════════════════ */
+    let petalInterval   = null;
+
+    function geserSlide() {
+      const slides = pergeseranEl.children;
+      if (slideIndex >= slides.length - 2) return;
+
+      completeSlideText(slideIndex);
+      slideIndex++;
+      pergeseranEl.style.transform =`translateX(-${slideIndex * 100}%)`;
+
+      // Trigger zoom-in entrance on newly active slide
+      if (slides[slideIndex] && slideIndex !== 3) {
+        slides[slideIndex].classList.remove("slide-enter");
+        void slides[slideIndex].offsetWidth;
+        slides[slideIndex].classList.add("slide-enter");
+      }
+
+      // Update pagination dots (for slides 0-3)
+      for (let i = 0; i < 4; i++) {
+        const dot = document.getElementById("sDot" + i);
+        if (dot) dot.classList.toggle("active", i === slideIndex);
+      }
+      const dotsEl = document.getElementById("slideDots");
+      if (dotsEl) {
+        dotsEl.style.display = (slideIndex >= 4) ?"none" :"flex";
+      }
+
+      // Sticker change
+      const stickerMap = { 1: 1, 2: 2, 3: 3, 4: 3 };
+      if (stickerMap[slideIndex] !== undefined) {
+        gantiStiker(stickers[stickerMap[slideIndex]].src);
+      }
+
+      // Slide 4: envelope + romantic mode — Tombol lanjut disembunyikan agar tidak menimpa resep
+      if (slideIndex === 3) {
+        btnGeser.style.display ="none";
+        activateRomanticMode();
+      }
+
+      // Slide 5: turn off romantic mode, tampilkan tombol pilihan (Iyaa & Engga deh)
+      if (slideIndex === 4) {
+        deactivateRomanticMode();
+        const hintBadge = document.getElementById("swipeHintBadge");
+        if (hintBadge) hintBadge.classList.remove("show");
+        btnGeser.style.display ="none";
+        resetPilihanButtons(true);
+        playSlideTyping(4);
+      } else if (slideIndex < 3) {
+        btnGeser.style.display ="inline-flex";
+        playSlideTyping(slideIndex);
+      }
+    }
+
+    /* ── Romantic Mode: aktifkan semua efek romantis ── */
+    function activateRomanticMode() {
+      // Warm glow overlay
+      document.getElementById("romanticWarm").classList.add("show");
+      document.getElementById("slide4").classList.add("active-romantic");
+
+      // Envelope glow
+      envBox.classList.add("romantic");
+
+      //"Untuk Kamu" label muncul & ketik romantis
+      setTimeout(() => {
+        document.getElementById("envForLabel").classList.add("show");
+        playSlideTyping(3);
+      }, 350);
+
+      // Hujan kelopak bunga (lebih lembut dari hati)
+      clearInterval(petalInterval);
+      petalInterval = setInterval(createPetal, 420);
+    }
+
+    /* ── Romantic Mode: matikan efek saat pindah slide ── */
+    function deactivateRomanticMode() {
+      document.getElementById("romanticWarm").classList.remove("show");
+      document.getElementById("slide4").classList.remove("active-romantic");
+      envBox.classList.remove("romantic");
+      clearInterval(petalInterval);
+    }
+
+    /* ── Buat satu kelopak bunga jatuh ── */
+    function createPetal() {
+      const petals = ["","","•"];
+      const el = document.createElement("div");
+      el.className   ="petal";
+      el.textContent = petals[Math.random() * petals.length | 0];
+      el.style.left  = (Math.random() * 95) +"vw";
+
+      const speed = Math.random() * 5 + 7; // 7–12s
+      el.style.animationDuration = speed +"s";
+      el.style.setProperty("--sway",  (Math.random() * 80 - 40)  +"px");
+      el.style.setProperty("--sway2", (Math.random() * 120 - 60) +"px");
+      el.style.setProperty("--r1",    (Math.random() * 300 - 150) +"deg");
+      el.style.setProperty("--r2",    (Math.random() * 600 - 300) +"deg");
+
+      body.appendChild(el);
+      setTimeout(() => el.remove(), speed * 1000 + 200);
+    }
+
+    /* ═══════════════════════════════════════════
+       STICKER SWAP
+       ═══════════════════════════════════════════ */
+    function gantiStiker(newSrc) {
+      const s = stickers[0];
+      s.style.opacity   ="0";
+      s.style.transform ="scale(0.2)";
+      setTimeout(() => {
+        s.src             = newSrc;
+        s.style.opacity   ="1";
+        s.style.transform ="scale(1)";
+      }, 280);
+    }
+
+    /* ═══════════════════════════════════════════
+       ENVELOPE — BUKA RESEP & PETUNJUK SWIPE
+       ═══════════════════════════════════════════ */
+    function bukaAmplop(e) {
+      if (e) e.stopPropagation();
+      if (envelopeState !== 0) return;
+      envelopeState = 1;
+
+      // Buka penutup amplop & turunkan sedikit
+      if (envBox) envBox.classList.add("open");
+
+      // Munculkan surat langsung di depan amplop (z-index: 30)
+      setTimeout(() => {
+        if (paperPeek) paperPeek.classList.add("open");
+        const hintBadge = document.getElementById("swipeHintBadge");
+        if (hintBadge) hintBadge.classList.add("show");
+      }, 180);
+    }
+
+    if (envBox) envBox.addEventListener("click", bukaAmplop);
+    const waxSealEl = document.getElementById("waxSeal");
+    if (waxSealEl) waxSealEl.addEventListener("click", bukaAmplop);
+
+    /* ── Zoom Interaktif Kertas Resep ── */
+    function toggleRxZoom(e) {
+      if (e) e.stopPropagation();
+      const paper = document.getElementById("prescriptionPaper");
+      if (!paper || !paper.classList.contains("open")) return;
+      paper.classList.toggle("zoomed");
+      const hintBadge = document.getElementById("swipeHintBadge");
+      if (hintBadge) {
+        if (paper.classList.contains("zoomed")) {
+          hintBadge.style.opacity ="0";
+          hintBadge.style.pointerEvents ="none";
+        } else {
+          hintBadge.style.opacity ="1";
+          hintBadge.style.pointerEvents ="auto";
+        }
+      }
+    }
+
+    /* ═══════════════════════════════════════════
+       SLIDE 5: IYAA & ENGGA MAU (TOMBOL MENGHINDAR & RAGU)
+       ═══════════════════════════════════════════ */
+    let enggaCount = 0;
+    let lastPindahTime = 0;
+
+    function pindahEngga(e) {
+      if (e) {
+        if (e.cancelable) e.preventDefault();
+        e.stopPropagation();
+      }
+      const now = Date.now();
+      if (now - lastPindahTime < 70) return;
+      lastPindahTime = now;
+
+      enggaCount++;
+
+      // Setelah tombol "Nanti dulu" dipencet & pindah, baru munculkan tombol "Siap, buka!"
+      const btnMauReveal = document.getElementById("btnMau");
+      if (btnMauReveal) {
+        btnMauReveal.classList.remove("sembunyi");
+        btnMauReveal.style.display = "inline-flex";
+      }
+
+      const btn = document.getElementById("btnGamau");
+      if (!btn) return;
+
+      // Pindahkan langsung ke document.body agar posisi fixed selalu 100% relatif terhadap viewport layar,
+      // tidak terpengaruh oleh transform atau overflow dari container induk!
+      if (btn.parentElement !== document.body) {
+        document.body.appendChild(btn);
+      }
+
+      // Ubah teks tombol: dari awal"Engga deh" -> "Ragu" saat pertama kali disentuh/menghindar,
+      // lalu berputar dengan variasi lucu yang menegaskan jawabannya harus Iyaa!
+      const raguTexts = [
+        "Masih mikir?",
+        "Yakin nanti?",
+        "Ayo dong lihat!",
+        "Jangan ditunda!",
+        "Harus klik Siap, buka!"
+      ];
+      btn.innerHTML = raguTexts[(enggaCount - 1) % raguTexts.length];
+
+      btn.classList.remove("sembunyi");
+      btn.style.display    ="inline-flex";
+      btn.style.visibility ="visible";
+      btn.style.opacity    ="1";
+      btn.style.position   ="fixed";
+      btn.style.zIndex     ="99999";
+      btn.style.margin     ="0";
+      btn.style.pointerEvents ="auto";
+
+      const btnW = btn.offsetWidth || 135;
+      const btnH = btn.offsetHeight || 46;
+      const winW = window.innerWidth;
+      const winH = window.innerHeight;
+
+      // Area koordinat aman agar tombol tidak pernah hilang / keluar layar di segala jenis ukuran hp
+      const padX = Math.max(14, Math.floor(winW * 0.04));
+      const minX = padX;
+      const maxX = Math.max(minX + 15, winW - btnW - padX);
+
+      // Hindari header beruang & piringan musik di atas (minY), dan navbar bawah hp (maxY)
+      const minY = Math.max(90, Math.floor(winH * 0.18));
+      const maxY = Math.max(minY + 50, winH - btnH - 60);
+
+      const btnMau = document.getElementById("btnMau");
+      const mauRect = btnMau ? btnMau.getBoundingClientRect() : null;
+      const currRect = btn.getBoundingClientRect();
+
+      let randX = minX;
+      let randY = minY;
+      let tries = 0;
+      const safeDistCurrent = Math.min(65, Math.floor(winW * 0.2));
+      const safeDistMau     = Math.min(70, Math.floor(winW * 0.22));
+
+      do {
+        randX = Math.floor(Math.random() * (maxX - minX + 1)) + minX;
+        randY = Math.floor(Math.random() * (maxY - minY + 1)) + minY;
+        tries++;
+
+        const distFromCurrent = Math.hypot(randX - currRect.left, randY - currRect.top);
+        let distFromMau = 999;
+        if (mauRect) {
+          distFromMau = Math.hypot(randX - mauRect.left, randY - mauRect.top);
+        }
+
+        if (distFromCurrent >= safeDistCurrent && distFromMau >= safeDistMau) {
+          break;
+        }
+      } while (tries < 15);
+
+      btn.style.left = randX +"px";
+      btn.style.top  = randY +"px";
+      btn.style.transition ="left 0.24s cubic-bezier(0.34, 1.3, 0.64, 1), top 0.24s cubic-bezier(0.34, 1.3, 0.64, 1), transform 0.2s ease";
+      btn.style.transform  =`scale(${0.94 + Math.random() * 0.12}) rotate(${(Math.random() * 14 - 7)}deg)`;
+
+      // Pop up gelembung beruang dengan pesan lucu menegaskan jawabannya harus Iyaa
+      const speechBubble = document.getElementById("bearBubble");
+      const bubbleText   = document.getElementById("bubbleText");
+      const funnyQuotes = [
+        "Eits gak bisa diklik! Pencet Siap, buka! aja!",
+        "Ayo lihat kejutannya, klik Siap, buka!",
+        "Jangan ditunda dong, klik Siap, buka!",
+        "Tombolnya kabur! Pencet Siap, buka! yaa!",
+        "Happy 22nd Birthday Livi! Klik Siap, buka!"
+      ];
+      if (speechBubble && bubbleText) {
+        bubbleText.textContent = funnyQuotes[Math.floor(Math.random() * funnyQuotes.length)];
+        speechBubble.classList.add("show");
+        clearTimeout(bubbleTimeout);
+        bubbleTimeout = setTimeout(() => speechBubble.classList.remove("show"), 2200);
+      }
+
+      // Jiggle beruang & ekspresi lucu
+      const s = stickers[0];
+      if (s) {
+        const funnyStickers = [
+          "ngumpet.gif",
+          "bwa.gif",
+          "peachhello.gif"
+        ];
+        s.src = funnyStickers[enggaCount % funnyStickers.length];
+        s.classList.remove("sticker-jiggle");
+        void s.offsetWidth;
+        s.classList.add("sticker-jiggle");
+      }
+    }
+
+    function terima() {
+      // Sembunyikan tombol pilihan
+      const btnMau   = document.getElementById("btnMau");
+      const btnGamau = document.getElementById("btnGamau");
+      const tombolEl = document.getElementById("Tombol");
+
+      if (btnMau) {
+        btnMau.classList.add("sembunyi");
+        btnMau.style.display ="none";
+      }
+      if (btnGamau) {
+        btnGamau.classList.add("sembunyi");
+        btnGamau.style.display ="none";
+        // Kembalikan ke dalam #Tombol agar struktur DOM rapi
+        if (tombolEl && btnGamau.parentElement !== tombolEl) {
+          tombolEl.appendChild(btnGamau);
+        }
+      }
+
+      const speechBubble = document.getElementById("bearBubble");
+      if (speechBubble) speechBubble.classList.remove("show");
+
+      // Beruang senang
+      gantiStiker("bwa.gif");
+
+      // Hujan hati ucapan selamat
+      for (let i = 0; i < 15; i++) {
+        setTimeout(() => buatHati('deras'), i * 60);
+      }
+
+      // Langsung buka animasi Buket Mawar 3D — pengganti voucher!
+      slideIndex++;
+      pergeseranEl.style.transform =`translateX(-${slideIndex * 100}%)`;
+      setTimeout(() => {
+        triggerConfettiBurst();
+        if (typeof openRose3DExperience === 'function') {
+          openRose3DExperience();
+        } else {
+          tampilkanModalAkhir();
+        }
+      }, 700);
+    }
+
+    /* ═══════════════════════════════════════════
+       SLIDE 6: GRAND FINALE CONTROLLER
+       ═══════════════════════════════════════════ */
+    function ketikSemangat() {
+      // Replaced by 3D Rose Grand Finale experience
+      if (typeof openRose3DExperience === 'function') {
+        openRose3DExperience();
+      }
+    }
+
+    /* ═══════════════════════════════════════════
+       PARTICLES
+       ═══════════════════════════════════════════ */
+    function buatHati(type = 'santai') {
+      const el = document.createElement("div");
+      el.className ="fas fa-star";
+      const colors = ["#ffd166","#ffccd5","#ffffff","#ff8fa3","#a2d2ff","#ff4d6d"];
+      el.style.color     = colors[Math.random() * colors.length | 0];
+      el.style.fontSize  = (type === 'deras' ? Math.random() * 16 + 12 : Math.random() * 10 + 11) +"px";
+      el.style.left      = (Math.random() * 94) +"vw";
+      const spd          = type === 'deras' ? Math.random() * 1.6 + 1.2 : Math.random() * 2.5 + 2;
+      el.style.animationDuration = spd +"s";
+      body.appendChild(el);
+      setTimeout(() => el.remove(), spd * 1000);
+    }
+
+    function startLoveRain() {
+      clearInterval(hujanInterval);
+      hujanInterval = setInterval(() => buatHati("deras"), 110);
+
+      const shapes = ["★","✦","•"];
+      for (let i = 0; i < 38; i++) {
+        setTimeout(() => {
+          const el = document.createElement("div");
+          el.className   ="floating-burst";
+          el.textContent = shapes[Math.random() * shapes.length | 0];
+          el.style.left  = (46 + (Math.random() * 12 - 6)) +"vw";
+          el.style.setProperty("--tx", (Math.random() * 260 - 130) +"px");
+          el.style.setProperty("--tr", (Math.random() * 360 - 180) +"deg");
+          body.appendChild(el);
+          setTimeout(() => el.remove(), 2900);
+        }, i * 65);
+      }
+    }
+
+    /* ═══════════════════════════════════════════
+       TERBANGKAN SURAT (Ultra Smooth Flight & Celebration)
+       ═══════════════════════════════════════════ */
+    function terbangkanSurat() {
+      TombolEl.style.opacity   ="0";
+      TombolEl.style.transform ="scale(0.85)";
+      stickers[0].style.opacity   ="0";
+      stickers[0].style.transform ="scale(0.85)";
+
+      // Lipat kartu voucher dengan efek 3D origami
+      const slide6 = document.getElementById("slide6");
+      if (slide6) slide6.classList.add("folding-card");
+
+      setTimeout(() => {
+        const plane = document.getElementById("paperAirplane");
+        if (!plane) return;
+        plane.classList.add("fly-horizontal");
+
+        // Jejak partikel aerodinamis berbasis matematika murni (ZERO layout thrashing, bebas stutter)
+        const startX = window.innerWidth * 0.44;
+        const endX   = window.innerWidth * 1.12;
+        const startY = window.innerHeight * 0.5;
+        const totalPuffs = 16;
+        for (let i = 0; i < totalPuffs; i++) {
+          setTimeout(() => {
+            const t = i / totalPuffs;
+            // Easing kuadratik selaras akselerasi luncur pesawat
+            const easedT = t * (2 - t);
+            const px = startX + (endX - startX) * easedT + (Math.random() * 12 - 6);
+            const py = startY + (Math.random() * 14 - 7);
+
+            // 1. Wind puff & heart dust trail
+            const puff = document.createElement("div");
+            puff.className ="flight-trail-puff";
+            const trailIcons = ["•","✦","★"];
+            puff.textContent = trailIcons[Math.floor(Math.random() * trailIcons.length)];
+            puff.style.left = px +"px";
+            puff.style.top  = py +"px";
+            puff.style.fontSize = (Math.random() * 6 + 12) +"px";
+            puff.style.setProperty("--sway", (Math.random() * 14 - 7) +"px");
+            body.appendChild(puff);
+            setTimeout(() => puff.remove(), 1400);
+
+            // 2. Wingtip streamer sparkles
+            if (Math.random() > 0.35) {
+              const spark = document.createElement("div");
+              spark.className ="flight-wing-spark";
+              spark.style.left = (px + 6) +"px";
+              spark.style.top  = (py + (Math.random() > 0.5 ? 8 : -8)) +"px";
+              body.appendChild(spark);
+              setTimeout(() => spark.remove(), 900);
+            }
+          }, 600 + i * 150);
+        }
+      }, 700);
+
+      // Selesai terbang: Grand finale 3D Bunga Mawar Mekar & Buket Mewah!
+      setTimeout(() => {
+        triggerConfettiBurst();
+        if (typeof openRose3DExperience === 'function') {
+          openRose3DExperience();
+        } else {
+          tampilkanModalAkhir();
+        }
+      }, 3300);
+    }
+
+    function tampilkanModalAkhir() {
+      triggerConfettiBurst();
+      Swal.fire({
+        html:`
+          <div class="final-modal-card">
+            <!-- Cute GIF at the top -->
+            <div class="final-gif-wrap">
+              <img src="bwa.gif" class="final-gif" alt="Cute Bear Mmua"/>
+</div>
+
+            <!-- Title -->
+            <h3 class="final-title">Happy 22nd Birthday Livi!</h3>
+
+            <!-- Cute Short Message (Minimalist & Sweet with Romantic Typewriter) -->
+            <p class="final-desc" id="finalDesc" style="min-height: 44px;"></p>
+
+            <!-- Highlight Quote Box -->
+            <div class="final-quote-box" id="finalQuote" style="opacity: 0; transition: opacity 0.5s ease;">
+              "Tarik napas dalam, kamu pintar Livii!" 
+</div>
+
+            <!-- Buttons Container -->
+            <div class="final-btn-group" id="finalBtnGroup" style="opacity: 0; transition: opacity 0.5s ease; flex-direction: column; gap: 8px;">
+              <button type="button" class="btn-final-ig" onclick="if (typeof Swal !== 'undefined') { try { Swal.close(); } catch(e) {} } document.querySelectorAll('.swal2-container').forEach(el => el.remove()); document.body.classList.remove('swal2-shown', 'swal2-height-auto'); openRose3DExperience();" style="background: linear-gradient(135deg, #ff4d6d, #c9184a);">
+                <span class="btn-main-text">Buket Bunga Mawar 3D</span>
+</button>
+</div>
+</div>
+        `,
+        customClass: {
+          popup: 'final-swal-popup'
+        },
+        showConfirmButton: false,
+        showCloseButton: false,
+        allowOutsideClick: false,
+        didOpen: () => {
+          const descEl = document.getElementById("finalDesc");
+          const fq = document.getElementById("finalQuote");
+          const fb = document.getElementById("finalBtnGroup");
+
+          const showModalExtras = () => {
+            if (fq) fq.style.opacity ="1";
+            if (fb) fb.style.opacity ="1";
+          };
+
+          TypingController.fastFinishFn = () => {
+            TypingController.reset();
+            if (descEl) descEl.innerHTML ="Selamat ulang tahun ke-22 Livi! Semoga ujiannya lancar, sehat selalu, dan bahagia terus yaa!. I'm glad can meet with you and hope can go with you for the next time!";
+            showModalExtras();
+          };
+
+          typeRomanticString(descEl,"Selamat ulang tahun ke-22 Livi! Semoga ujiannya lancar, sehat selalu, dan bahagia terus yaa!. I'm glad can meet with you and hope can go with you for the next time!", 34, showModalExtras);
+        }
+      });
+      triggerConfettiBurst();
+    }
+
+    /* ═══════════════════════════════════════════
+       ACTIONS (ROBLOX REDIRECT & CLIPBOARD)
+       ═══════════════════════════════════════════ */
+    async function copyToClipboardSafe(text) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch (e) {}
+
+      try {
+        const textArea = document.createElement("textarea");
+        textArea.value = text;
+        textArea.style.position ="fixed";
+        textArea.style.left ="-9999px";
+        textArea.style.top ="-9999px";
+        textArea.style.opacity ="0";
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+        const successful = document.execCommand("copy");
+        textArea.remove();
+        if (successful) return true;
+      } catch (e) {}
+      return false;
+    }
+
+    async function klaimRewardRoblox() {
+      const btnText = document.getElementById("btnClaimText");
+      if (btnText) btnText.innerHTML ="Tersalin! Membuka Roblox...";
+
+      // 1. Salin pesan otomatis ke clipboard
+      await copyToClipboardSafe(PESAN_KLAIM);
+
+      // 2. Tampilkan toast konfirmasi manis & petunjuk tempel langsung
+      const toast = document.createElement("div");
+      toast.className ="claim-toast";
+      toast.innerHTML =" <b>Pesan manis sudah disalin!</b><br><span style='font-size:11px;opacity:0.92'>Membuka profil Roblox" + ROBLOX_DISPLAY +" (" + ROBLOX_USERNAME +")...</span>";
+      body.appendChild(toast);
+      setTimeout(() => toast.remove(), 2800);
+
+      // 3. Buka link official akun Roblox
+      setTimeout(() => {
+        window.open(ROBLOX_URL,"_blank") || (window.location.href = ROBLOX_URL);
+        if (btnText) btnText.innerHTML ="Pencet Ini untuk Klaim Reward";
+      }, 500);
+    }
+
+    const klaimRewardIG = klaimRewardRoblox;
+
+    function kirimKeWA() {
+      const waUrl ="https://api.whatsapp.com/send?phone=" + NOMORHP +"&text=" + encodeURIComponent(PESANWA);
+      window.open(waUrl,"_blank") || (window.location.href = waUrl);
+    }
+
+    /* ═══════════════════════════════════════════
+       CONFETTI CELEBRATION (Scratch 100%)
+       ═══════════════════════════════════════════ */
+    function triggerConfettiBurst() {
+      const colors = ["#ff4d6d","#ff758f","#ffd166","#06d6a0","#a2d2ff","#ffffff","#ff85a1"];
+      const shapes = ["•","★","✦"];
+      for (let i = 0; i < 50; i++) {
+        setTimeout(() => {
+          const el = document.createElement("div");
+          el.className ="confetti-particle";
+          el.textContent = Math.random() > 0.45 ? shapes[Math.random() * shapes.length | 0] :"•";
+          el.style.left = (Math.random() * 96) +"vw";
+          el.style.top ="-20px";
+          el.style.color = colors[Math.random() * colors.length | 0];
+          el.style.fontSize = (Math.random() * 12 + 10) +"px";
+          el.style.setProperty("--fall-speed", (Math.random() * 2.5 + 2.2) +"s");
+          el.style.setProperty("--fall-sway", (Math.random() * 120 - 60) +"px");
+          el.style.setProperty("--fall-rot", (Math.random() * 720 - 360) +"deg");
+          body.appendChild(el);
+          setTimeout(() => el.remove(), 4800);
+        }, i * 35);
+      }
+    }
+
+    /* ═══════════════════════════════════════════
+       CUTE FLOATING VINYL MUSIC PLAYER
+       ═══════════════════════════════════════════ */
+    let noteTimer = null;
+
+    function toggleAudio(e) {
+      if (e) e.stopPropagation();
+      if (!audio) return;
+      if (audio.paused) {
+        playMusicSafe();
+        spawnMusicNote();
+      } else {
+        audio.pause();
+        updateDiscState();
+      }
+    }
+
+    function startMusicNotes() {
+      if (noteTimer) clearInterval(noteTimer);
+      noteTimer = setInterval(() => {
+        const widget = document.getElementById("musicWidget");
+        if (widget && widget.style.display ==="flex" && !audio.paused) {
+          spawnMusicNote();
+        }
+      }, 2400);
+    }
+
+    function spawnMusicNote() {
+      const widget = document.getElementById("musicWidget");
+      if (!widget) return;
+      const rect = widget.getBoundingClientRect();
+      const notes = ["","",""];
+      const el = document.createElement("div");
+      el.className ="music-note-float";
+      el.textContent = notes[Math.random() * notes.length | 0];
+      el.style.left = (rect.left - 6 + Math.random() * 14) +"px";
+      el.style.top = (rect.top + 8) +"px";
+      el.style.setProperty("--nx", (Math.random() * 26 - 13) +"px");
+      el.style.setProperty("--nx2", (Math.random() * 38 - 19) +"px");
+      body.appendChild(el);
+      setTimeout(() => el.remove(), 2000);
+    }
+
+    /* ═══════════════════════════════════════════
+       INTERACTIVE BEAR MASCOT (TEPUK BERUANG)
+       ═══════════════════════════════════════════ */
+    const bearMessages = [
+      "Happy 22nd Birthday Livi!",
+      "Panjang umur dan sehat selalu yaa!",
+      "Semoga semua impian di umur 22 tercapai!",
+      "Jangan lupa istirahat & makan teratur!",
+      "Semoga tahun ini dan seterusnya penuh kebahagiaan!",
+      "Tetap semangat & ceria terus yaa!",
+    ];
+    let bubbleTimeout = null;
+
+    function tepukBeruang(e) {
+      if (e) e.stopPropagation();
+      const wrap = document.getElementById("stickerWrap");
+      const bubble = document.getElementById("bearBubble");
+      const bubbleText = document.getElementById("bubbleText");
+      const hint = document.getElementById("bearTapHint");
+      const s = stickers[0];
+
+      if (hint) hint.style.opacity ="0";
+
+      // Jiggle sticker
+      if (s) {
+        s.classList.remove("sticker-jiggle");
+        void s.offsetWidth;
+        s.classList.add("sticker-jiggle");
+      }
+
+      // Random message
+      const msg = bearMessages[Math.random() * bearMessages.length | 0];
+      if (bubbleText) bubbleText.textContent = msg;
+
+      // Show bubble
+      if (bubble) {
+        bubble.classList.add("show");
+        clearTimeout(bubbleTimeout);
+        bubbleTimeout = setTimeout(() => {
+          bubble.classList.remove("show");
+        }, 2800);
+      }
+
+      // Spawn mini burst around bear
+      spawnMascotHearts(wrap);
+    }
+
+    function spawnMascotHearts(targetEl) {
+      if (!targetEl) return;
+      const rect = targetEl.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const icons = ["★","✦","•"];
+
+      for (let i = 0; i < 6; i++) {
+        const p = document.createElement("div");
+        p.className ="tap-particle";
+        p.textContent = icons[Math.random() * icons.length | 0];
+        p.style.fontSize = (Math.random() * 7 + 12) +"px";
+        p.style.left = cx +"px";
+        p.style.top = cy +"px";
+        const angle = (Math.PI * 2 / 6) * i + (Math.random() * 0.4 - 0.2);
+        const dist = Math.random() * 38 + 28;
+        p.style.setProperty("--dx", Math.cos(angle) * dist +"px");
+        p.style.setProperty("--dy", Math.sin(angle) * dist - 15 +"px");
+        p.style.setProperty("--rot", (Math.random() * 60 - 30) +"deg");
+        body.appendChild(p);
+        setTimeout(() => p.remove(), 750);
+      }
+    }
+
+    /* ═══════════════════════════════════════════
+       INTERACTIVE TAP PARTICLES & DOUBLE-TAP LOVE
+       ═══════════════════════════════════════════ */
+    let lastTapTime = 0;
+    let lastTapX = 0;
+    let lastTapY = 0;
+
+    document.addEventListener("pointerdown", (e) => {
+      // Hindari memicu efek saat mengetuk tombol kontrol, form, scratch card, atau overlay 3D mawar
+      const target = e.target;
+      if (target.tagName ==="BUTTON" || target.tagName ==="A" || target.id ==="scratchCanvas" || target.closest(".pc-card") || target.closest(".music-widget") || target.closest("#btnGamau") || target.closest("#btnMau") || target.closest("#waxSeal") || target.closest("#rose3DOverlay") || target.closest("#btnFloatingRose")) {
+        return;
+      }
+
+      // Percepat / selesaikan animasi ketik saat layar diketuk / diklik!
+      if (TypingController.isTyping) {
+        TypingController.speedUpOrFinish();
+      }
+
+      const now = Date.now();
+      const dt = now - lastTapTime;
+      const dx = Math.abs(e.clientX - lastTapX);
+      const dy = Math.abs(e.clientY - lastTapY);
+
+      if (dt < 320 && dx < 45 && dy < 45) {
+        // Double tap! Big heart burst
+        spawnDoubleTapHeart(e.clientX, e.clientY);
+        lastTapTime = 0;
+      } else {
+        // Single tap burst
+        spawnTapParticles(e.clientX, e.clientY);
+        lastTapTime = now;
+        lastTapX = e.clientX;
+        lastTapY = e.clientY;
+      }
+    });
+
+    /* ═══════════════════════════════════════════
+       SWIPE GESTURE HANDLER (KHUSUS RESEP & SLIDE)
+       ═══════════════════════════════════════════ */
+    let swipeStartX = 0;
+    let swipeStartY = 0;
+    let swipeStartTime = 0;
+    let touchStartedOnPaper = false;
+
+    window.addEventListener("touchstart", (e) => {
+      if (e.target && e.target.closest && e.target.closest("#prescriptionPaper")) {
+        touchStartedOnPaper = true;
+        return;
+      }
+      touchStartedOnPaper = false;
+      if (e.touches && e.touches.length === 1) {
+        swipeStartX = e.touches[0].clientX;
+        swipeStartY = e.touches[0].clientY;
+        swipeStartTime = Date.now();
+      }
+    }, { passive: true });
+
+    window.addEventListener("touchend", (e) => {
+      const roseOverlay = document.getElementById("rose3DOverlay");
+      if (roseOverlay && roseOverlay.style.display ==="block") return;
+      if (touchStartedOnPaper || (e.target && e.target.closest && e.target.closest("#prescriptionPaper"))) {
+        touchStartedOnPaper = false;
+        return;
+      }
+      if (e.changedTouches && e.changedTouches.length === 1) {
+        const endX = e.changedTouches[0].clientX;
+        const endY = e.changedTouches[0].clientY;
+        const diffX = swipeStartX - endX;
+        const diffY = Math.abs(swipeStartY - endY);
+        const duration = Date.now() - swipeStartTime;
+
+        // Swipe horizontal ke kiri (jarak minimal 38px, dominan horizontal, durasi < 850ms)
+        if (diffX > 38 && diffY < 80 && duration < 850) {
+          if (slideIndex === 3) {
+            // Pada slide resep: jika amplop sudah terbuka, lanjut ke slide 5
+            if (envelopeState >= 1) {
+              geserSlide();
+            } else {
+              bukaAmplop();
+            }
+          } else if (slideIndex < 3) {
+            geserSlide();
+          }
+        }
+      }
+    }, { passive: true });
+
+    // Dukungan mouse drag swipe di desktop
+    let isMouseDrag = false;
+    let mouseDragX = 0;
+    let mouseDragY = 0;
+
+    window.addEventListener("mousedown", (e) => {
+      if (e.target.closest("button, a, .pc-key, #musicWidget, #btnGamau, #btnMau, #waxSeal, #scratchCanvas, #rose3DOverlay, #btnFloatingRose, #prescriptionPaper")) return;
+      isMouseDrag = true;
+      mouseDragX = e.clientX;
+      mouseDragY = e.clientY;
+    });
+
+    window.addEventListener("mouseup", (e) => {
+      if (!isMouseDrag) return;
+      isMouseDrag = false;
+      const diffX = mouseDragX - e.clientX;
+      const diffY = Math.abs(mouseDragY - e.clientY);
+      if (diffX > 45 && diffY < 85) {
+        if (slideIndex === 3) {
+          if (envelopeState >= 1) {
+            geserSlide();
+          } else {
+            bukaAmplop();
+          }
+        } else if (slideIndex < 3) {
+          geserSlide();
+        }
+      }
+    });
+
+    function spawnTapParticles(x, y) {
+      const items = ["★","✦","•"];
+      const count = Math.random() > 0.5 ? 4 : 3;
+      for (let i = 0; i < count; i++) {
+        const p = document.createElement("div");
+        p.className ="tap-particle";
+        p.textContent = items[Math.random() * items.length | 0];
+        p.style.fontSize = (Math.random() * 6 + 11) +"px";
+        p.style.left = x +"px";
+        p.style.top = y +"px";
+        const angle = Math.random() * Math.PI * 2;
+        const dist = Math.random() * 40 + 20;
+        p.style.setProperty("--dx", (Math.cos(angle) * dist) +"px");
+        p.style.setProperty("--dy", (Math.sin(angle) * dist - 25) +"px");
+        p.style.setProperty("--rot", (Math.random() * 90 - 45) +"deg");
+        body.appendChild(p);
+        setTimeout(() => p.remove(), 750);
+      }
+    }
+
+    function spawnDoubleTapHeart(x, y) {
+      const heart = document.createElement("div");
+      heart.className ="double-tap-heart";
+      heart.textContent ="★"; heart.style.color ="#ffd166";
+      heart.style.left = x +"px";
+      heart.style.top = y +"px";
+      body.appendChild(heart);
+      setTimeout(() => heart.remove(), 850);
+
+      // Mini satellite sparkles
+      for (let i = 0; i < 8; i++) {
+        const p = document.createElement("div");
+        p.className ="tap-particle";
+        p.textContent ="✦"; p.style.color ="#ffccd5";
+        p.style.fontSize ="13px";
+        p.style.left = x +"px";
+        p.style.top = y +"px";
+        const a = (Math.PI * 2 / 8) * i;
+        p.style.setProperty("--dx", (Math.cos(a) * 55) +"px");
+        p.style.setProperty("--dy", (Math.sin(a) * 55) +"px");
+        p.style.setProperty("--rot","0deg");
+        body.appendChild(p);
+        setTimeout(() => p.remove(), 750);
+      }
+    }
+</script>
+  <!-- Petunjuk Swipe Lembut (Fixed di bawah layar agar mudah dibaca & tidak menimpa kartu) -->
+  <div class="swipe-hint-badge" id="swipeHintBadge" onclick="geserSlide()">
+    <i class="fas fa-arrow-left" style="color:#ff8fa3;font-size:12px;"></i>
+    <span>Geser ke kiri atau ketuk untuk lanjut</span>
+  </div>
+
+  <script src="rose3d.js?v=3"></script>
+</body>
+</html>
