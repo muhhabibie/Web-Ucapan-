@@ -894,25 +894,25 @@
       opacity: 0;
     }
 
-    /* ── Kertas Resep -> Interactive Python Code Card (MUNCUL DI TENGAH RAPI & BESAR, z-index: 30) ── */
+    /* ── Kertas Resep -> Refined VS Code Card (Rosé Pine Editorial) ── */
     .prescription-paper {
       position: absolute;
       top: 46%;
       left: 50%;
       transform: translate(-50%, -50%) scale(0.65);
-      width: min(370px, 94vw);
-      max-height: min(390px, 54dvh);
+      width: min(375px, 94vw);
+      max-height: min(400px, 56dvh);
       text-align: left;
-      background: #141824;
-      color: #e6edf3;
-      border: 1.5px solid rgba(255, 143, 163, 0.45);
-      border-radius: 16px;
-      padding: 12px 14px 12px;
+      background: #191724;
+      color: #e0def4;
+      border: 1px solid rgba(235, 188, 186, 0.24);
+      border-radius: 14px;
+      padding: 0;
       font-family: var(--font-mono);
       box-shadow:
-        0 22px 55px rgba(0,0,0,0.75),
-        0 0 0 1px rgba(255,182,193,0.25);
-      z-index: 30; /* SELALU DI DEPAN AMPLOP */
+        0 24px 60px rgba(0, 0, 0, 0.72),
+        0 1px 0 rgba(255, 255, 255, 0.06) inset;
+      z-index: 30;
       opacity: 0;
       pointer-events: none;
       cursor: pointer;
@@ -920,7 +920,7 @@
       overflow-x: hidden;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
-      transition: transform 0.38s cubic-bezier(0.34, 1.4, 0.64, 1), box-shadow 0.35s ease;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
     }
 
 
@@ -1104,84 +1104,87 @@
 
 
     .rx-zoom-hint {
-      margin-top: 6px;
+      padding: 5px 12px 8px;
       text-align: center;
-      font-size: 8px;
-      color: #8b949e;
-      font-style: italic;
+      font-size: 8.5px;
+      color: #6e6a86;
       letter-spacing: 0.2px;
       user-select: none;
     }
 
-    /* ── Interactive Python Editor & Terminal Card ── */
+    /* ── Refined VS Code Editor & Terminal ── */
     .py-topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding-bottom: 8px;
-      margin-bottom: 8px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 8px 12px;
+      background: #1f1d2e;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
     .py-dots {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
     }
     .py-dot {
       width: 9px;
       height: 9px;
       border-radius: 50%;
       display: inline-block;
+      opacity: 0.88;
     }
-    .py-dot.r { background: #ff5f56; }
-    .py-dot.y { background: #ffbd2e; }
-    .py-dot.g { background: #27c93f; }
+    .py-dot.r { background: #eb6f92; }
+    .py-dot.y { background: #f6c177; }
+    .py-dot.g { background: #9ccfd8; }
     .py-filename {
       font-size: 10.5px;
-      color: #c9d1d9;
-      font-weight: 700;
-      margin-left: 4px;
-      letter-spacing: 0.2px;
+      color: #e0def4;
+      font-weight: 600;
+      margin-left: 6px;
+      letter-spacing: 0.15px;
+      padding: 2px 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
     }
     .py-run-btn {
-      background: linear-gradient(135deg, #2ea043, #238636);
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.2);
-      border-radius: 8px;
+      background: rgba(235, 188, 186, 0.12);
+      color: #ebbcba;
+      border: 1px solid rgba(235, 188, 186, 0.35);
+      border-radius: 6px;
       padding: 4px 10px;
       font-family: var(--font-main);
-      font-size: 10.5px;
-      font-weight: 800;
+      font-size: 10px;
+      font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      box-shadow: 0 3px 10px rgba(46, 160, 67, 0.35);
-      transition: transform 0.15s ease, filter 0.15s ease;
+      gap: 5px;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
       white-space: nowrap;
       flex-shrink: 0;
     }
-    .py-run-btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
-    .py-run-btn:active { transform: scale(0.95); }
-    .py-run-btn:disabled { opacity: 0.7; cursor: wait; transform: none; }
-    .py-run-btn.py-run-ready {
-      animation: pyRunPulse 1.3s ease-in-out infinite;
+    .py-run-btn:hover {
+      background: rgba(235, 188, 186, 0.22);
+      border-color: rgba(235, 188, 186, 0.6);
     }
-    @keyframes pyRunPulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(46, 160, 67, 0.55), 0 3px 10px rgba(46, 160, 67, 0.35); transform: scale(1); }
-      50% { box-shadow: 0 0 0 6px rgba(46, 160, 67, 0), 0 4px 16px rgba(46, 160, 67, 0.7); transform: scale(1.05); }
+    .py-run-btn:active { transform: scale(0.96); }
+    .py-run-btn:disabled { opacity: 0.6; cursor: wait; transform: none; }
+    .py-run-btn.py-run-ready {
+      background: rgba(235, 188, 186, 0.22);
+      border-color: #ebbcba;
+      color: #faf4ed;
+      box-shadow: 0 0 14px rgba(235, 188, 186, 0.22);
     }
 
     .py-code {
       position: relative;
-      background: #0d1117;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 10px 10px 0 0;
-      padding: 8px 6px;
-      font-size: clamp(9.5px, 2.6vw, 10.8px);
-      line-height: 1.55;
-      color: #e6edf3;
+      background: #191724;
+      padding: 10px 8px;
+      font-size: clamp(9.5px, 2.55vw, 10.6px);
+      line-height: 1.58;
+      color: #e0def4;
       overflow-x: auto;
       white-space: pre;
     }
@@ -1189,13 +1192,11 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: #161b22;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-top: none;
-      border-radius: 0 0 10px 10px;
-      padding: 3px 8px;
+      background: #1f1d2e;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 4px 12px;
       font-size: 8.5px;
-      color: #8b949e;
+      color: #908caa;
       letter-spacing: 0.2px;
       user-select: none;
     }
@@ -1205,124 +1206,150 @@
       gap: 6px;
     }
     .py-status-dot {
-      width: 6px;
-      height: 6px;
+      width: 5px;
+      height: 5px;
       border-radius: 50%;
-      background: #ff8fa3;
+      background: #ebbcba;
       display: inline-block;
-    }
-    .py-indent-guide {
-      display: inline-block;
-      border-left: 1px solid rgba(255, 255, 255, 0.14);
-      padding-left: 2px;
-      color: rgba(255, 255, 255, 0.14);
-      user-select: none;
-    }
-    .py-suggest-box {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      margin-left: 5px;
-      padding: 1px 6px;
-      border-radius: 5px;
-      background: rgba(31, 36, 48, 0.96);
-      border: 1px solid rgba(255, 143, 163, 0.55);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
-      font-size: 9px;
-      color: #e6edf3;
-      vertical-align: middle;
-      animation: pyLineIn 0.18s ease forwards;
-    }
-    .py-suggest-key {
-      background: rgba(255, 143, 163, 0.22);
-      color: #ffb3c1;
-      border-radius: 3px;
-      padding: 0 4px;
-      font-size: 8px;
-      font-weight: 800;
     }
     .py-line {
       display: flex;
       align-items: flex-start;
-      padding: 1px 6px 1px 4px;
-      border-left: 2px solid transparent;
-      border-radius: 4px;
-      transition: background 0.2s ease, border-color 0.2s ease;
+      padding: 0.5px 6px 0.5px 4px;
+      border-top: 1px solid transparent;
+      border-bottom: 1px solid transparent;
+      transition: background 0.16s ease, border-color 0.16s ease;
     }
     .py-line.active {
-      background: rgba(255, 143, 163, 0.13);
-      border-left-color: #ff8fa3;
+      background: rgba(235, 188, 186, 0.065);
+      border-top-color: rgba(235, 188, 186, 0.12);
+      border-bottom-color: rgba(235, 188, 186, 0.12);
     }
     .py-ln {
-      color: #484f58;
+      color: #524f67;
       min-width: 20px;
-      margin-right: 8px;
+      margin-right: 10px;
       text-align: right;
       user-select: none;
       font-size: 9px;
       padding-top: 1px;
     }
-    .py-line.active .py-ln { color: #ff8fa3; font-weight: 700; }
+    .py-line.active .py-ln { color: #ebbcba; }
     .py-lc { flex: 1; }
+    .py-indent-guide {
+      display: inline-block;
+      border-left: 1px solid rgba(144, 140, 170, 0.2);
+      padding-left: 2px;
+      user-select: none;
+    }
     .py-cursor {
       display: inline-block;
-      color: #ff8fa3;
-      font-weight: 900;
-      animation: pyBlink 0.7s steps(2, start) infinite;
+      width: 1.5px;
+      height: 1.15em;
+      background: #ebbcba;
+      vertical-align: text-bottom;
       margin-left: 1px;
+      border-radius: 1px;
+      animation: pyBlink 0.9s ease-in-out infinite;
     }
     @keyframes pyBlink {
-      0%, 49% { opacity: 1; }
-      50%, 100% { opacity: 0; }
+      0%, 45% { opacity: 1; }
+      50%, 95% { opacity: 0.12; }
+      100% { opacity: 1; }
     }
-    .py-c { color: #8b949e; font-style: italic; }
-    .py-k { color: #ff7b72; font-weight: 700; }
-    .py-f { color: #d2a8ff; }
-    .py-s { color: #a5d6ff; }
-    .py-n { color: #79c0ff; }
-    .py-v { color: #ffa657; }
+    .py-suggest-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: 6px;
+      padding: 1px 7px;
+      border-radius: 4px;
+      background: #26233a;
+      border: 1px solid rgba(156, 207, 216, 0.35);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
+      font-size: 9px;
+      color: #e0def4;
+      vertical-align: middle;
+      animation: pySuggestIn 0.16s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes pySuggestIn {
+      from { opacity: 0; transform: translateY(3px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .py-suggest-icon {
+      color: #c4a7e7;
+      font-size: 8.5px;
+      font-style: italic;
+      font-weight: 700;
+    }
+    .py-suggest-key {
+      background: rgba(255, 255, 255, 0.08);
+      color: #908caa;
+      border-radius: 3px;
+      padding: 0 4px;
+      font-size: 8px;
+      font-weight: 600;
+    }
+    /* Rosé Pine Syntax Palette */
+    .py-c { color: #6e6a86; font-style: italic; }
+    .py-k { color: #31748f; font-weight: 600; }
+    .py-f { color: #ebbcba; }
+    .py-s { color: #f6c177; }
+    .py-n { color: #eb6f92; }
+    .py-v { color: #9ccfd8; }
 
     .py-terminal {
       display: none;
-      margin-top: 8px;
-      background: #090c10;
-      border: 1px solid rgba(255, 143, 163, 0.4);
-      border-radius: 10px;
+      margin: 8px 10px 4px;
+      background: #12101c;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
       padding: 8px 10px;
-      font-size: clamp(9.5px, 2.6vw, 10.5px);
-      line-height: 1.45;
-      color: #d2f8d2;
+      font-size: clamp(9.3px, 2.5vw, 10.2px);
+      line-height: 1.5;
+      color: #e0def4;
     }
     .py-terminal.active {
       display: block;
-      animation: pyTermPop 0.35s cubic-bezier(0.34, 1.3, 0.64, 1);
+      animation: pyTermPop 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
     @keyframes pyTermPop {
-      from { opacity: 0; transform: translateY(8px) scale(0.97); }
-      to   { opacity: 1; transform: translateY(0) scale(1); }
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
     }
-    .py-progress-wrap {
-      width: 100%;
-      height: 5px;
-      background: rgba(255, 255, 255, 0.08);
-      border-radius: 99px;
-      overflow: hidden;
-      margin: 4px 0 5px;
+    .py-term-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 8.5px;
+      color: #908caa;
+      font-weight: 600;
+      margin-bottom: 6px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
-    .py-progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #ff4d6d, #ff8fa3, #27c93f);
-      border-radius: 99px;
-      transition: width 0.06s linear;
+    .py-term-log {
+      max-height: 130px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .py-cli-cmd {
+      color: #6e6a86;
+      margin-bottom: 3px;
+    }
+    .py-cli-loop {
+      color: #9ccfd8;
+      margin: 2px 0 4px;
     }
     .py-summary-line {
       opacity: 0;
-      transform: translateX(-6px);
-      animation: pyLineIn 0.3s ease forwards;
+      transform: translateY(3px);
+      animation: pyLineIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     @keyframes pyLineIn {
-      to { opacity: 1; transform: translateX(0); }
+      to { opacity: 1; transform: translateY(0); }
     }
     .py-term-head {
       display: flex;
@@ -3797,20 +3824,19 @@
     const waxSealEl = document.getElementById("waxSeal");
     if (waxSealEl) waxSealEl.addEventListener("click", bukaAmplop);
 
-    /* ── Typing Effect + Highlight + Tab Autocomplete untuk Kartu Python ── */
+    /* ── Typing Effect + Highlight + Human Typo & Tab Autocomplete ── */
     const PY_CODE_LINES = [
-      { indent: 0, tokens: [{ t: "# Teknik Industri: QC & Optimasi Ultah ke-22", c: "py-c" }] },
-      { indent: 0, tokens: [{ t: "from", c: "py-k" }, { t: " teknik_industri " }, { t: "import", c: "py-k" }, { t: " kaizen, " }, { t: "zero_defect", c: "", tabComplete: "zero_" }] },
-      { indent: 0, tokens: [{ t: "print", c: "py-f" }, { t: "(" }, { t: "\"Hii Renaa! Happy 22nd Birthday! 🎉\"", c: "py-s" }, { t: ")" }] },
-      { indent: 0, tokens: [{ t: "# Looping minta maaf telat ngucapin", c: "py-c" }] },
+      { indent: 0, tokens: [{ t: "# Industrial Engineering — 22nd Release", c: "py-c" }] },
+      { indent: 0, tokens: [{ t: "from", c: "py-k" }, { t: " teknik_industri " }, { t: "import", c: "py-k" }, { t: " kaizen, " }, { t: "zero_defect", c: "py-v", tabComplete: "zero_" }] },
+      { indent: 0, tokens: [{ t: "print", c: "py-f" }, { t: "(" }, { t: "\"Hii Renaa, Happy 22nd Birthday.\"", c: "py-s" }, { t: ")" }] },
       { indent: 0, tokens: [{ t: "for", c: "py-k" }, { t: " i ", c: "py-v" }, { t: "in", c: "py-k" }, { t: " " }, { t: "range", c: "py-f" }, { t: "(" }, { t: "1", c: "py-n" }, { t: ", " }, { t: "1001", c: "py-n" }, { t: "):" }] },
-      { indent: 1, tokens: [{ t: "print", c: "py-f" }, { t: "(" }, { t: "f\"[{i}/1000] Maaf telat ngucapin ya Rena 🙏\"", c: "py-s" }, { t: ")" }] },
+      { indent: 1, tokens: [{ t: "print", c: "py-f" }, { t: "(" }, { t: "f\"[{i}/1000] ", c: "py-s" }, { t: "Maaf telat", c: "py-s", typo: { wrong: "Maff", keep: 2, fix: "af telat" } }, { t: " ngucapin ya Rena\"", c: "py-s" }, { t: ")" }] },
       { indent: 0, tokens: [{ t: "optimasi_22", c: "py-v" }, { t: " = {" }] },
-      { indent: 1, tokens: [{ t: "\"kebahagiaan\"", c: "py-s" }, { t: ": " }, { t: "\"Maximize ∞ (100% On-Spec)\"", c: "py-s" }, { t: "," }] },
+      { indent: 1, tokens: [{ t: "\"kebahagiaan\"", c: "py-s" }, { t: ": " }, { t: "\"Maximize (100% On-Spec)\"", c: "py-s" }, { t: "," }] },
       { indent: 1, tokens: [{ t: "\"begadang\"", c: "py-s" }, { t: ":    " }, { t: "\"Minimize (Zero Bottleneck)\"", c: "py-s" }, { t: "," }] },
-      { indent: 1, tokens: [{ t: "\"ujian_rabu\"", c: "py-s" }, { t: ":  " }, { t: "\"Optimal & Nilai Tertinggi! 💯\"", c: "py-s" }] },
+      { indent: 1, tokens: [{ t: "\"ujian_rabu\"", c: "py-s" }, { t: ":  " }, { t: "\"Optimal & Nilai Tertinggi\"", c: "py-s" }] },
       { indent: 0, tokens: [{ t: "}" }] },
-      { indent: 0, tokens: [{ t: "if", c: "py-k" }, { t: " " }, { t: "rena", c: "py-v" }, { t: ".lelah(): " }, { t: "rena", c: "py-v" }, { t: "." }, { t: "istirahat()", c: "py-f", tabComplete: "ist" }, { t: " " }, { t: "# Wajib!", c: "py-c" }] }
+      { indent: 0, tokens: [{ t: "if", c: "py-k" }, { t: " " }, { t: "rena", c: "py-v" }, { t: ".is_tired(): " }, { t: "rena", c: "py-v" }, { t: "." }, { t: "istirahat()", c: "py-f", tabComplete: "ist" }] }
     ];
 
     let pyTypingTimer = null;
@@ -3875,7 +3901,6 @@
 
       const cursor = document.createElement("span");
       cursor.className = "py-cursor";
-      cursor.textContent = "▍";
 
       let lineIdx = 0;
       let tokIdx = 0;
@@ -3884,6 +3909,7 @@
       let curLineObj = null;
       let curSpan = null;
       let suggestShownForTok = false;
+      let typoPhase = 0; // 0 = normal, 1 = typing wrong, 2 = backspacing, 3 = done
 
       function nextTick() {
         if (lineIdx >= PY_CODE_LINES.length) {
@@ -3905,9 +3931,8 @@
           curLineObj.lc.appendChild(cursor);
           colCount = 1 + lineObj.indent * 4;
           updatePyStatus(lineIdx + 1, colCount);
-          // Jeda natural seperti VS Code auto-indent setelah Enter
           if (lineObj.indent > 0) {
-            pyTypingTimer = setTimeout(nextTick, 190);
+            pyTypingTimer = setTimeout(nextTick, 180);
             return;
           }
         }
@@ -3919,10 +3944,10 @@
           tokIdx = 0;
           charIdx = 0;
           suggestShownForTok = false;
+          typoPhase = 0;
           curLineObj = null;
           curSpan = null;
-          // Jeda elegan saat pindah baris (Enter)
-          pyTypingTimer = setTimeout(nextTick, 240);
+          pyTypingTimer = setTimeout(nextTick, 230);
           return;
         }
 
@@ -3933,12 +3958,45 @@
           curLineObj.lc.insertBefore(curSpan, cursor);
         }
 
+        // Efek typo manusiawi ("Maff" -> backspace -> "Maaf")
+        if (tok.typo && typoPhase < 3) {
+          if (typoPhase === 0) {
+            typoPhase = 1;
+            charIdx = 0;
+          }
+          if (typoPhase === 1) {
+            if (charIdx < tok.typo.wrong.length) {
+              curSpan.textContent += tok.typo.wrong.charAt(charIdx);
+              charIdx++;
+              colCount++;
+              updatePyStatus(lineIdx + 1, colCount);
+              pyTypingTimer = setTimeout(nextTick, 55 + Math.floor(Math.random() * 25));
+              return;
+            }
+            // Jeda sadar salah ketik
+            typoPhase = 2;
+            pyTypingTimer = setTimeout(nextTick, 240);
+            return;
+          }
+          if (typoPhase === 2) {
+            if (curSpan.textContent.length > tok.typo.keep) {
+              curSpan.textContent = curSpan.textContent.slice(0, -1);
+              colCount--;
+              updatePyStatus(lineIdx + 1, colCount);
+              pyTypingTimer = setTimeout(nextTick, 65);
+              return;
+            }
+            typoPhase = 3;
+            charIdx = tok.typo.keep;
+          }
+        }
+
         // Efek VS Code IntelliSense Tab Autocomplete
         if (tok.tabComplete && !suggestShownForTok && curSpan.textContent === tok.tabComplete) {
           suggestShownForTok = true;
           const box = document.createElement("span");
           box.className = "py-suggest-box";
-          box.innerHTML = `<span>${tok.t}</span><span class="py-suggest-key">Tab ↹</span>`;
+          box.innerHTML = `<span class="py-suggest-icon">ƒ</span><span>${tok.t}</span><span class="py-suggest-key">Tab</span>`;
           curLineObj.lc.insertBefore(box, cursor.nextSibling);
           pyTypingTimer = setTimeout(() => {
             box.remove();
@@ -3949,8 +4007,8 @@
             charIdx = 0;
             curSpan = null;
             suggestShownForTok = false;
-            pyTypingTimer = setTimeout(nextTick, 140);
-          }, 420);
+            pyTypingTimer = setTimeout(nextTick, 130);
+          }, 380);
           return;
         }
 
@@ -3965,15 +4023,15 @@
           charIdx = 0;
           curSpan = null;
           suggestShownForTok = false;
+          typoPhase = 0;
         }
 
         codeEl.scrollTop = codeEl.scrollHeight;
 
-        // Ritme ketikan manusiawi (bervariasi alami antar karakter)
-        let delay = 38 + Math.floor(Math.random() * 34);
-        if (ch === " ") delay += 22;
-        else if (ch === "," || ch === ":" || ch === "(" || ch === ")") delay += 55;
-        else if (tok.c === "py-c") delay = 28 + Math.floor(Math.random() * 20);
+        let delay = 36 + Math.floor(Math.random() * 32);
+        if (ch === " ") delay += 20;
+        else if (ch === "," || ch === ":" || ch === "(" || ch === ")") delay += 48;
+        else if (tok.c === "py-c") delay = 26 + Math.floor(Math.random() * 18);
 
         pyTypingTimer = setTimeout(nextTick, delay);
       }
@@ -4023,38 +4081,35 @@
       btn.classList.remove("py-run-ready");
       term.classList.add("active");
       btn.disabled = true;
-      btn.textContent = "⏳ Running...";
-      counter.textContent = "Running...";
-      log.innerHTML = "<div style='color:#a5d6ff;font-weight:700;'>&gt;&gt;&gt; Hii Renaa! Happy 22nd Birthday! 🎉</div>";
+      btn.textContent = "Running...";
+      counter.textContent = "pid: 2201";
+      log.innerHTML =
+        "<div class='py-cli-cmd'>$ python3 ultah_rena_22.py</div>" +
+        "<div style='color:#ebbcba;font-weight:600;'>Hii Renaa, Happy 22nd Birthday.</div>";
 
       const loopLine = document.createElement("div");
-      loopLine.className = "py-loop-badge";
-      loopLine.textContent = "[1/1000] Maaf telat ngucapin ya Rena 🙏";
+      loopLine.className = "py-cli-loop";
+      const spinners = ["⠋","⠙","⠹","⠸","⠼","⠴","⠦","⠧","⠇","⠏"];
+      let spinIdx = 0;
+      loopLine.textContent = `${spinners[0]} [1/1000] Maaf telat ngucapin ya Rena`;
       log.appendChild(loopLine);
-
-      const progWrap = document.createElement("div");
-      progWrap.className = "py-progress-wrap";
-      const progFill = document.createElement("div");
-      progFill.className = "py-progress-fill";
-      progWrap.appendChild(progFill);
-      log.appendChild(progWrap);
 
       let step = 1;
       pyRunTimer = setInterval(() => {
-        step += 29;
+        step += 31;
+        spinIdx = (spinIdx + 1) % spinners.length;
         if (step >= 1000) {
           step = 1000;
           clearInterval(pyRunTimer);
           pyRunTimer = null;
-          loopLine.textContent = "[1000/1000] Maaf telat ngucapin ya Rena 🙏 (Zero Defect ✓)";
-          progFill.style.width = "100%";
-          counter.textContent = "Exit 0 ✓";
+          loopLine.textContent = "✓ [1000/1000] Maaf telat ngucapin ya Rena (Zero Defect)";
+          counter.textContent = "exit 0";
 
           const outputs = [
-            "[QC] Kebahagiaan : Maximize ∞ (100% On-Spec)",
-            "[OR] Begadang    : Minimize (Zero Bottleneck)",
-            "[IE] Maintenance : Jangan lupa istirahat & minum air!",
-            "<span style='color:#ffb3c1;font-weight:700;'>[OK] Ujian Rabu  : Optimal & nilai tertinggi se-angkatan! 💯</span>"
+            "<span style='color:#9ccfd8'>✓</span> Kebahagiaan : Maximize (100% On-Spec)",
+            "<span style='color:#9ccfd8'>✓</span> Begadang    : Minimize (Zero Bottleneck)",
+            "<span style='color:#9ccfd8'>✓</span> Maintenance : Istirahat & minum air cukup",
+            "<span style='color:#f6c177;font-weight:600;'>→ Ujian Rabu  : Optimal & nilai tertinggi se-angkatan.</span>"
           ];
 
           outputs.forEach((lineHtml, idx) => {
@@ -4068,20 +4123,14 @@
 
               if (idx === outputs.length - 1) {
                 btn.disabled = false;
-                btn.textContent = "↻ Run Lagi";
-                for (let h = 0; h < 8; h++) {
-                  setTimeout(() => buatHati("deras"), h * 70);
-                }
+                btn.textContent = "↻ Run";
               }
-            }, idx * 210);
+            }, idx * 200);
           });
           return;
         }
-        loopLine.textContent = `[${step}/1000] Maaf telat ngucapin ya Rena 🙏`;
-        const pct = Math.round((step / 1000) * 100);
-        progFill.style.width = pct + "%";
-        counter.textContent = pct + "%";
-      }, 32);
+        loopLine.textContent = `${spinners[spinIdx]} [${step}/1000] Maaf telat ngucapin ya Rena`;
+      }, 34);
     }
 
     /* ═══════════════════════════════════════════
