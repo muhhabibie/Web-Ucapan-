@@ -1348,6 +1348,23 @@
       transform: translateY(3px);
       animation: pyLineIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
+    .py-ascii-art {
+      margin: 6px 0 4px;
+      padding: 6px 8px;
+      background: rgba(25, 23, 36, 0.85);
+      border: 1px solid rgba(235, 188, 186, 0.18);
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      line-height: 1.18;
+      color: #ebbcba;
+      white-space: pre;
+      overflow-x: auto;
+    }
+    .py-ascii-row {
+      opacity: 0;
+      animation: pyLineIn 0.18s ease forwards;
+    }
     @keyframes pyLineIn {
       to { opacity: 1; transform: translateY(0); }
     }
@@ -3860,7 +3877,8 @@
       { indent: 1, tokens: [{ t: "\"begadang\"", c: "py-s" }, { t: ":    " }, { t: "\"Minimize (Zero Bottleneck)\"", c: "py-s" }, { t: "," }] },
       { indent: 1, tokens: [{ t: "\"ujian_rabu\"", c: "py-s" }, { t: ":  " }, { t: "\"Optimal & Nilai Tertinggi\"", c: "py-s" }] },
       { indent: 0, tokens: [{ t: "}" }] },
-      { indent: 0, tokens: [{ t: "if", c: "py-k" }, { t: " " }, { t: "rena", c: "py-v" }, { t: ".is_tired(): " }, { t: "rena", c: "py-v" }, { t: "." }, { t: "istirahat()", c: "py-f", tabComplete: "ist" }] }
+      { indent: 0, tokens: [{ t: "if", c: "py-k" }, { t: " " }, { t: "rena", c: "py-v" }, { t: ".is_tired(): " }, { t: "rena", c: "py-v" }, { t: "." }, { t: "istirahat()", c: "py-f", tabComplete: "ist" }] },
+      { indent: 0, tokens: [{ t: "render_siluet", c: "py-f" }, { t: "(" }, { t: "\"Rena\"", c: "py-s" }, { t: ") " }, { t: "# Output ASCII", c: "py-c" }] }
     ];
 
     let pyTypingTimer = null;
@@ -4178,8 +4196,42 @@
               if (paper) paper.scrollTop = paper.scrollHeight;
 
               if (idx === outputs.length - 1) {
-                btn.disabled = false;
-                btn.textContent = "↻ Run";
+                const asciiBox = document.createElement("div");
+                asciiBox.className = "py-ascii-art";
+                log.appendChild(asciiBox);
+
+                const silhouetteLines = [
+                  "         ___",
+                  "       /     \\",
+                  "      |       |",
+                  "      |  ^ ^  |",
+                  "       \\  -  /",
+                  "      __|   |__",
+                  "     /  |   |  \\",
+                  "    /   |   |   \\",
+                  "   |    |___|    |",
+                  "        |   |",
+                  "        |   |",
+                  "       /     \\",
+                  "      /       \\",
+                  "   [ Siluet: Rena ]"
+                ];
+
+                silhouetteLines.forEach((sLine, sIdx) => {
+                  setTimeout(() => {
+                    const r = document.createElement("div");
+                    r.className = "py-ascii-row";
+                    r.textContent = sLine;
+                    asciiBox.appendChild(r);
+                    log.scrollTop = log.scrollHeight;
+                    if (paper) paper.scrollTop = paper.scrollHeight;
+
+                    if (sIdx === silhouetteLines.length - 1) {
+                      btn.disabled = false;
+                      btn.textContent = "↻ Run";
+                    }
+                  }, (sIdx + 1) * 75);
+                });
               }
             }, idx * 200);
           });
