@@ -1165,17 +1165,58 @@
     .py-run-btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
     .py-run-btn:active { transform: scale(0.95); }
     .py-run-btn:disabled { opacity: 0.7; cursor: wait; transform: none; }
+    .py-run-btn.py-run-ready {
+      animation: pyRunPulse 1.3s ease-in-out infinite;
+    }
+    @keyframes pyRunPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(46, 160, 67, 0.55), 0 3px 10px rgba(46, 160, 67, 0.35); transform: scale(1); }
+      50% { box-shadow: 0 0 0 6px rgba(46, 160, 67, 0), 0 4px 16px rgba(46, 160, 67, 0.7); transform: scale(1.05); }
+    }
 
     .py-code {
       background: #0d1117;
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 10px;
-      padding: 9px 10px;
-      font-size: clamp(9.8px, 2.7vw, 11px);
-      line-height: 1.48;
+      padding: 8px 6px;
+      font-size: clamp(9.5px, 2.6vw, 10.8px);
+      line-height: 1.5;
       color: #e6edf3;
       overflow-x: auto;
       white-space: pre;
+    }
+    .py-line {
+      display: flex;
+      align-items: flex-start;
+      padding: 1px 6px 1px 4px;
+      border-left: 2px solid transparent;
+      border-radius: 4px;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .py-line.active {
+      background: rgba(255, 143, 163, 0.13);
+      border-left-color: #ff8fa3;
+    }
+    .py-ln {
+      color: #484f58;
+      min-width: 20px;
+      margin-right: 8px;
+      text-align: right;
+      user-select: none;
+      font-size: 9px;
+      padding-top: 1px;
+    }
+    .py-line.active .py-ln { color: #ff8fa3; font-weight: 700; }
+    .py-lc { flex: 1; }
+    .py-cursor {
+      display: inline-block;
+      color: #ff8fa3;
+      font-weight: 900;
+      animation: pyBlink 0.7s steps(2, start) infinite;
+      margin-left: 1px;
+    }
+    @keyframes pyBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
     }
     .py-c { color: #8b949e; font-style: italic; }
     .py-k { color: #ff7b72; font-weight: 700; }
@@ -1188,14 +1229,44 @@
       display: none;
       margin-top: 8px;
       background: #090c10;
-      border: 1px solid rgba(255, 143, 163, 0.35);
+      border: 1px solid rgba(255, 143, 163, 0.4);
       border-radius: 10px;
       padding: 8px 10px;
       font-size: clamp(9.5px, 2.6vw, 10.5px);
       line-height: 1.45;
       color: #d2f8d2;
     }
-    .py-terminal.active { display: block; }
+    .py-terminal.active {
+      display: block;
+      animation: pyTermPop 0.35s cubic-bezier(0.34, 1.3, 0.64, 1);
+    }
+    @keyframes pyTermPop {
+      from { opacity: 0; transform: translateY(8px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .py-progress-wrap {
+      width: 100%;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 99px;
+      overflow: hidden;
+      margin: 4px 0 5px;
+    }
+    .py-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ff4d6d, #ff8fa3, #27c93f);
+      border-radius: 99px;
+      transition: width 0.06s linear;
+    }
+    .py-summary-line {
+      opacity: 0;
+      transform: translateX(-6px);
+      animation: pyLineIn 0.3s ease forwards;
+    }
+    @keyframes pyLineIn {
+      to { opacity: 1; transform: translateX(0); }
+    }
     .py-term-head {
       display: flex;
       justify-content: space-between;
@@ -2740,20 +2811,7 @@
                 <button type="button" class="py-run-btn" id="pyRunBtn" onclick="runPythonWish(event)">▶ Run</button>
               </div>
 
-              <div class="py-code"><span class="py-c"># Program QC &amp; Optimasi Ultah ke-22 (Teknik Industri)</span>
-<span class="py-f">print</span>(<span class="py-s">"Hii Renaa! Happy 22nd Birthday! 🎉"</span>)
-
-<span class="py-c"># Looping minta maaf telat ngucapin (Zero Defect Effort)</span>
-<span class="py-k">for</span> <span class="py-v">i</span> <span class="py-k">in</span> <span class="py-f">range</span>(<span class="py-n">1</span>, <span class="py-n">1001</span>):
-    <span class="py-f">print</span>(<span class="py-s">f"[{i}/1000] Maaf telat ngucapinnya ya Rena 🙏"</span>)
-
-<span class="py-v">target_22</span> = {
-    <span class="py-s">"kebahagiaan"</span>: <span class="py-s">"Maximize (100% On-Spec)"</span>,
-    <span class="py-s">"begadang"</span>:    <span class="py-s">"Minimize (Zero Bottleneck)"</span>,
-    <span class="py-s">"kesehatan"</span>:   <span class="py-s">"Preventive Maintenance"</span>,
-    <span class="py-s">"ujian_rabu"</span>:  <span class="py-s">"Optimal &amp; nilai tertinggi! 💯"</span>
-}
-<span class="py-k">if</span> <span class="py-v">rena</span>.capek: <span class="py-v">rena</span>.istirahat()</div>
+              <div class="py-code" id="pyCode"></div>
 
               <div class="py-terminal" id="pyTerminal" onclick="event.stopPropagation()">
                 <div class="py-term-head">
@@ -3667,6 +3725,7 @@
         if (paperPeek) paperPeek.classList.add("open");
         const hintBadge = document.getElementById("swipeHintBadge");
         if (hintBadge) hintBadge.classList.add("show");
+        setTimeout(typePythonCard, 420);
       }, 180);
     }
 
@@ -3674,11 +3733,142 @@
     const waxSealEl = document.getElementById("waxSeal");
     if (waxSealEl) waxSealEl.addEventListener("click", bukaAmplop);
 
+    /* ── Typing Effect + Highlight untuk Kartu Python ── */
+    const PY_CODE_LINES = [
+      [{ t: "# Teknik Industri: QC & Optimasi Ultah ke-22", c: "py-c" }],
+      [{ t: "from", c: "py-k" }, { t: " teknik_industri " }, { t: "import", c: "py-k" }, { t: " kaizen, zero_defect" }],
+      [{ t: "print", c: "py-f" }, { t: "(" }, { t: "\"Hii Renaa! Happy 22nd Birthday! 🎉\"", c: "py-s" }, { t: ")" }],
+      [{ t: "# Looping minta maaf telat ngucapin", c: "py-c" }],
+      [{ t: "for", c: "py-k" }, { t: " i " , c: "py-v" }, { t: "in", c: "py-k" }, { t: " " }, { t: "range", c: "py-f" }, { t: "(" }, { t: "1", c: "py-n" }, { t: ", " }, { t: "1001", c: "py-n" }, { t: "):" }],
+      [{ t: "    " }, { t: "print", c: "py-f" }, { t: "(" }, { t: "f\"[{i}/1000] Maaf telat ngucapin ya Rena 🙏\"", c: "py-s" }, { t: ")" }],
+      [{ t: "optimasi_22", c: "py-v" }, { t: " = {" }],
+      [{ t: "    " }, { t: "\"kebahagiaan\"", c: "py-s" }, { t: ": " }, { t: "\"Maximize ∞ (100% On-Spec)\"", c: "py-s" }, { t: "," }],
+      [{ t: "    " }, { t: "\"begadang\"", c: "py-s" }, { t: ":    " }, { t: "\"Minimize (Zero Bottleneck)\"", c: "py-s" }, { t: "," }],
+      [{ t: "    " }, { t: "\"ujian_rabu\"", c: "py-s" }, { t: ":  " }, { t: "\"Optimal & Nilai Tertinggi! 💯\"", c: "py-s" }],
+      [{ t: "}" }],
+      [{ t: "if", c: "py-k" }, { t: " " }, { t: "rena", c: "py-v" }, { t: ".lelah(): " }, { t: "rena", c: "py-v" }, { t: ".istirahat() " }, { t: "# Wajib!", c: "py-c" }]
+    ];
+
+    let pyTypingTimer = null;
+    let pyTypingDone = false;
+
+    function createPyLineEl(idx) {
+      const lineDiv = document.createElement("div");
+      lineDiv.className = "py-line";
+      const ln = document.createElement("span");
+      ln.className = "py-ln";
+      ln.textContent = String(idx + 1).padStart(2, "0");
+      const lc = document.createElement("span");
+      lc.className = "py-lc";
+      lineDiv.appendChild(ln);
+      lineDiv.appendChild(lc);
+      return { lineDiv, lc };
+    }
+
+    function finishPythonTyping() {
+      if (pyTypingTimer) {
+        clearTimeout(pyTypingTimer);
+        pyTypingTimer = null;
+      }
+      const codeEl = document.getElementById("pyCode");
+      if (!codeEl) return;
+      codeEl.innerHTML = "";
+      PY_CODE_LINES.forEach((tokens, idx) => {
+        const { lineDiv, lc } = createPyLineEl(idx);
+        tokens.forEach(tok => {
+          const sp = document.createElement("span");
+          if (tok.c) sp.className = tok.c;
+          sp.textContent = tok.t;
+          lc.appendChild(sp);
+        });
+        codeEl.appendChild(lineDiv);
+      });
+      pyTypingDone = true;
+      const runBtn = document.getElementById("pyRunBtn");
+      if (runBtn) runBtn.classList.add("py-run-ready");
+    }
+
+    function typePythonCard() {
+      const codeEl = document.getElementById("pyCode");
+      if (!codeEl) return;
+      if (pyTypingTimer) clearTimeout(pyTypingTimer);
+      pyTypingDone = false;
+      codeEl.innerHTML = "";
+
+      const cursor = document.createElement("span");
+      cursor.className = "py-cursor";
+      cursor.textContent = "▍";
+
+      let lineIdx = 0;
+      let tokIdx = 0;
+      let charIdx = 0;
+      let curLineObj = null;
+      let curSpan = null;
+
+      function nextTick() {
+        if (lineIdx >= PY_CODE_LINES.length) {
+          if (curLineObj) curLineObj.lineDiv.classList.remove("active");
+          cursor.remove();
+          pyTypingDone = true;
+          pyTypingTimer = null;
+          const runBtn = document.getElementById("pyRunBtn");
+          if (runBtn) runBtn.classList.add("py-run-ready");
+          return;
+        }
+
+        if (!curLineObj) {
+          curLineObj = createPyLineEl(lineIdx);
+          curLineObj.lineDiv.classList.add("active");
+          codeEl.appendChild(curLineObj.lineDiv);
+          curLineObj.lc.appendChild(cursor);
+        }
+
+        const tokens = PY_CODE_LINES[lineIdx];
+        if (tokIdx >= tokens.length) {
+          curLineObj.lineDiv.classList.remove("active");
+          lineIdx++;
+          tokIdx = 0;
+          charIdx = 0;
+          curLineObj = null;
+          curSpan = null;
+          pyTypingTimer = setTimeout(nextTick, 70);
+          return;
+        }
+
+        const tok = tokens[tokIdx];
+        if (!curSpan) {
+          curSpan = document.createElement("span");
+          if (tok.c) curSpan.className = tok.c;
+          curLineObj.lc.insertBefore(curSpan, cursor);
+        }
+
+        // Ketik 2 karakter per tick agar cepat & tetap terasa ritmis
+        const chunk = tok.t.slice(charIdx, charIdx + 2);
+        curSpan.textContent += chunk;
+        charIdx += chunk.length;
+
+        if (charIdx >= tok.t.length) {
+          tokIdx++;
+          charIdx = 0;
+          curSpan = null;
+        }
+
+        codeEl.scrollTop = codeEl.scrollHeight;
+        pyTypingTimer = setTimeout(nextTick, 16);
+      }
+
+      nextTick();
+    }
+
     /* ── Zoom Interaktif Kartu Python ── */
     function toggleRxZoom(e) {
       if (e) e.stopPropagation();
       const paper = document.getElementById("prescriptionPaper");
       if (!paper || !paper.classList.contains("open")) return;
+      if (!pyTypingDone) {
+        finishPythonTyping();
+        return;
+      }
       paper.classList.toggle("zoomed");
       const hintBadge = document.getElementById("swipeHintBadge");
       if (hintBadge) {
@@ -3695,6 +3885,8 @@
     let pyRunTimer = null;
     function runPythonWish(e) {
       if (e) e.stopPropagation();
+      if (!pyTypingDone) finishPythonTyping();
+
       const btn = document.getElementById("pyRunBtn");
       const term = document.getElementById("pyTerminal");
       const log = document.getElementById("pyTermLog");
@@ -3707,45 +3899,68 @@
         pyRunTimer = null;
       }
 
+      btn.classList.remove("py-run-ready");
       term.classList.add("active");
       btn.disabled = true;
       btn.textContent = "⏳ Running...";
       counter.textContent = "Running...";
-      log.innerHTML = "<div>&gt;&gt;&gt; Hii Renaa! Happy 22nd Birthday! 🎉</div>";
+      log.innerHTML = "<div style='color:#a5d6ff;font-weight:700;'>&gt;&gt;&gt; Hii Renaa! Happy 22nd Birthday! 🎉</div>";
 
       const loopLine = document.createElement("div");
       loopLine.className = "py-loop-badge";
-      loopLine.textContent = "[1/1000] Maaf telat ngucapinnya ya Rena 🙏";
+      loopLine.textContent = "[1/1000] Maaf telat ngucapin ya Rena 🙏";
       log.appendChild(loopLine);
+
+      const progWrap = document.createElement("div");
+      progWrap.className = "py-progress-wrap";
+      const progFill = document.createElement("div");
+      progFill.className = "py-progress-fill";
+      progWrap.appendChild(progFill);
+      log.appendChild(progWrap);
 
       let step = 1;
       pyRunTimer = setInterval(() => {
-        step += 27;
+        step += 29;
         if (step >= 1000) {
           step = 1000;
           clearInterval(pyRunTimer);
           pyRunTimer = null;
-          loopLine.textContent = "[1000/1000] Maaf telat ngucapinnya ya Rena 🙏 (100% Zero Defect!)";
+          loopLine.textContent = "[1000/1000] Maaf telat ngucapin ya Rena 🙏 (Zero Defect ✓)";
+          progFill.style.width = "100%";
           counter.textContent = "Exit 0 ✓";
 
-          const summary = document.createElement("div");
-          summary.style.marginTop = "4px";
-          summary.innerHTML =
-            "<div>[QC] Kebahagiaan : Maximize (100% On-Spec)</div>" +
-            "<div>[OR] Begadang    : Minimize (Zero Bottleneck)</div>" +
-            "<div>[IE] Kesehatan   : Jangan lupa istirahat ya!</div>" +
-            "<div style='color:#ffb3c1;font-weight:700;'>[OK] Ujian Rabu  : Semangat praktikumnya, pasti nilai tertinggi! 💯</div>";
-          log.appendChild(summary);
-          log.scrollTop = log.scrollHeight;
-          if (paper) paper.scrollTop = paper.scrollHeight;
+          const outputs = [
+            "[QC] Kebahagiaan : Maximize ∞ (100% On-Spec)",
+            "[OR] Begadang    : Minimize (Zero Bottleneck)",
+            "[IE] Maintenance : Jangan lupa istirahat & minum air!",
+            "<span style='color:#ffb3c1;font-weight:700;'>[OK] Ujian Rabu  : Optimal & nilai tertinggi se-angkatan! 💯</span>"
+          ];
 
-          btn.disabled = false;
-          btn.textContent = "↻ Run Lagi";
+          outputs.forEach((lineHtml, idx) => {
+            setTimeout(() => {
+              const row = document.createElement("div");
+              row.className = "py-summary-line";
+              row.innerHTML = lineHtml;
+              log.appendChild(row);
+              log.scrollTop = log.scrollHeight;
+              if (paper) paper.scrollTop = paper.scrollHeight;
+
+              if (idx === outputs.length - 1) {
+                btn.disabled = false;
+                btn.textContent = "↻ Run Lagi";
+                for (let h = 0; h < 8; h++) {
+                  setTimeout(() => buatHati("deras"), h * 70);
+                }
+              }
+            }, idx * 210);
+          });
           return;
         }
-        loopLine.textContent = `[${step}/1000] Maaf telat ngucapinnya ya Rena 🙏`;
-        counter.textContent = `${Math.round((step / 1000) * 100)}%`;
-      }, 35);
+        loopLine.textContent = `[${step}/1000] Maaf telat ngucapin ya Rena 🙏`;
+        const pct = Math.round((step / 1000) * 100);
+        progFill.style.width = pct + "%";
+        counter.textContent = pct + "%";
+      }, 32);
     }
 
     /* ═══════════════════════════════════════════
