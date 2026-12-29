@@ -1364,6 +1364,14 @@
     .py-ascii-row {
       opacity: 0;
       animation: pyLineIn 0.18s ease forwards;
+      transition: color 0.4s ease, text-shadow 0.4s ease;
+    }
+    .py-ascii-row.sketch {
+      color: #e0def4;
+    }
+    .py-ascii-row.siluet {
+      color: #ebbcba;
+      text-shadow: 0 0 8px rgba(235, 188, 186, 0.55);
     }
     @keyframes pyLineIn {
       to { opacity: 1; transform: translateY(0); }
@@ -3617,10 +3625,10 @@
         };
         TypingController.fastFinishFn = finishAll;
 
-        typeRomanticString(titleEl,"pagii Rena, Happy birthday kamu!. maaf telat yaa ngucapinnya", 42, () => {
+        typeRomanticString(titleEl,"haii Rena, Maaf yaa buat kemarin renaa!. aku sensitif kemarin kecapekan, aku suka kamu", 42, () => {
           if (ecgEl) ecgEl.style.opacity ="1";
           TypingController.fastFinishFn = finishAll;
-          typeRomanticString(textEl,"Selamat bertambah umur yaa,semoga kamu lancar ujiannya hari Rabu dan dapat nilai tertinggi di angkatan!, im proud of u", 36, () => {
+          typeRomanticString(textEl,"Aku minta maaf jugaa yaa kalo ada salah ke kamuu. Ayoo Main robloxx barengggg!!!!!!!!", 36, () => {
             if (arrowEl) arrowEl.style.opacity ="1";
           });
         });
@@ -3639,7 +3647,7 @@
 
         typeRomanticString(titleEl,"Semangat Terus yaa Renaa!", 42, () => {
           TypingController.fastFinishFn = finishAll;
-          typeRomanticString(textEl,"kalau ada yang kesulitan, jangan ragu buat minta tolong ya, aku bantu semampuku!", 36, () => {
+          typeRomanticString(textEl,"kalau ada kesulitan, ayoo belajar bareng jangan ragu buat minta tolong ya, aku bantu semampuku!", 36, () => {
             if (arrowEl) arrowEl.style.opacity ="1";
           });
         });
@@ -3658,7 +3666,7 @@
 
         typeRomanticString(titleEl,"Jaga Kesehatan yaa Renaa, jangan begadangg kamu. Istirahat yang cukup yaa", 42, () => {
           TypingController.fastFinishFn = finishAll;
-          typeRomanticString(textEl,"Jangan lupa istirahat & makan teratur yaa biar kamu nggk sakit. U can do it your exam, pasti bagus aamiin", 36, () => {
+          typeRomanticString(textEl,"Jangan lupa istirahat & makan teratur yaa biar kamu nggk sakit. waktu terus sampeyan niku.", 36, () => {
             if (arrowEl) arrowEl.style.opacity ="1";
           });
         });
@@ -3669,7 +3677,7 @@
         TypingController.fastFinishFn = () => {
           completeSlideText(3);
         };
-        typeRomanticString(labelEl,"Kartu ulang tahun ke-22 untuk rena", 48, () => {});
+        typeRomanticString(labelEl,"Mintaa maaf renata nirmala si comel gemas!", 48, () => {});
 
       } else if (idx === 4) {
         const titleEl = document.getElementById("title5");
@@ -4158,7 +4166,7 @@
       btn.textContent = "Running...";
       counter.textContent = "pid: 2201";
       log.innerHTML =
-        "<div class='py-cli-cmd'>$ python3 ultah_rena_22.py</div>" +
+        "<div class='py-cli-cmd'>$ python3 maafRena.py</div>" +
         "<div style='color:#ebbcba;font-weight:600;'>Hii Renaa, Happy 22nd Birthday.</div>";
 
       const loopLine = document.createElement("div");
@@ -4200,37 +4208,64 @@
                 asciiBox.className = "py-ascii-art";
                 log.appendChild(asciiBox);
 
-                const silhouetteLines = [
-                  "         ___",
-                  "       /     \\",
-                  "      |       |",
-                  "      |  ^ ^  |",
-                  "       \\  -  /",
-                  "      __|   |__",
-                  "     /  |   |  \\",
-                  "    /   |   |   \\",
-                  "   |    |___|    |",
-                  "        |   |",
-                  "        |   |",
-                  "       /     \\",
-                  "      /       \\",
-                  "   [ Siluet: Rena ]"
+                const faceSketch = [
+                  "        .-----------.",
+                  "      .'  /       \\  '.",
+                  "     /   /  _   _  \\   \\",
+                  "    |   |  (·) (·)  |   |",
+                  "    |   |     v     |   |",
+                  "    |   |   \\___/   |   |",
+                  "    |    \\         /    |",
+                  "     \\    '-------'    /",
+                  "     /   /|       |\\   \\",
+                  "    /___/ |       | \\___\\",
+                  "    [ Sketching: Renata ]"
                 ];
 
-                silhouetteLines.forEach((sLine, sIdx) => {
+                const faceSilhouette = [
+                  "        .███████████.",
+                  "      .███████████████.",
+                  "     ███████████████████",
+                  "    █████████████████████",
+                  "    █████████████████████",
+                  "    █████████████████████",
+                  "    █████████████████████",
+                  "     ███████████████████",
+                  "     ███████████████████",
+                  "    █████████████████████",
+                  "     [ Siluet: Renata ✓ ]"
+                ];
+
+                const rowEls = [];
+                faceSketch.forEach((sLine, sIdx) => {
                   setTimeout(() => {
                     const r = document.createElement("div");
-                    r.className = "py-ascii-row";
+                    r.className = "py-ascii-row sketch";
                     r.textContent = sLine;
                     asciiBox.appendChild(r);
+                    rowEls.push(r);
                     log.scrollTop = log.scrollHeight;
                     if (paper) paper.scrollTop = paper.scrollHeight;
 
-                    if (sIdx === silhouetteLines.length - 1) {
-                      btn.disabled = false;
-                      btn.textContent = "↻ Run";
+                    // Setelah wajah selesai digambar, ubah perlahan jadi siluet
+                    if (sIdx === faceSketch.length - 1) {
+                      setTimeout(() => {
+                        faceSilhouette.forEach((silLine, mIdx) => {
+                          setTimeout(() => {
+                            if (rowEls[mIdx]) {
+                              rowEls[mIdx].textContent = silLine;
+                              rowEls[mIdx].classList.remove("sketch");
+                              rowEls[mIdx].classList.add("siluet");
+                            }
+                            if (mIdx === faceSilhouette.length - 1) {
+                              btn.disabled = false;
+                              btn.textContent = "↻ Run";
+                            }
+                          }, (mIdx + 1) * 85);
+                        });
+                      }, 480);
                     }
-                  }, (sIdx + 1) * 75);
+                  }, (sIdx + 1) * 85);
                 });
               }
             }, idx * 200);
