@@ -894,24 +894,24 @@
       opacity: 0;
     }
 
-    /* ── Kertas Resep (MUNCUL DI TENGAH RAPI & BESAR, z-index: 30) ── */
+    /* ── Kertas Resep -> Interactive Python Code Card (MUNCUL DI TENGAH RAPI & BESAR, z-index: 30) ── */
     .prescription-paper {
       position: absolute;
       top: 46%;
       left: 50%;
       transform: translate(-50%, -50%) scale(0.65);
-      width: min(360px, 94vw);
-      max-height: min(360px, 50dvh);
+      width: min(370px, 94vw);
+      max-height: min(390px, 54dvh);
       text-align: left;
-      background: #fffdf9;
-      color: #2b2b2b;
-      border: 1.5px solid #dfcfbe;
-      border-radius: 18px;
-      padding: 16px 18px 14px;
+      background: #141824;
+      color: #e6edf3;
+      border: 1.5px solid rgba(255, 143, 163, 0.45);
+      border-radius: 16px;
+      padding: 12px 14px 12px;
       font-family: var(--font-mono);
       box-shadow:
-        0 22px 55px rgba(0,0,0,0.7),
-        0 0 0 1px rgba(255,182,193,0.35);
+        0 22px 55px rgba(0,0,0,0.75),
+        0 0 0 1px rgba(255,182,193,0.25);
       z-index: 30; /* SELALU DI DEPAN AMPLOP */
       opacity: 0;
       pointer-events: none;
@@ -1104,13 +1104,126 @@
 
 
     .rx-zoom-hint {
-      margin-top: 5px;
+      margin-top: 6px;
       text-align: center;
-      font-size: 7.5px;
-      color: #999;
+      font-size: 8px;
+      color: #8b949e;
       font-style: italic;
       letter-spacing: 0.2px;
       user-select: none;
+    }
+
+    /* ── Interactive Python Editor & Terminal Card ── */
+    .py-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .py-dots {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .py-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .py-dot.r { background: #ff5f56; }
+    .py-dot.y { background: #ffbd2e; }
+    .py-dot.g { background: #27c93f; }
+    .py-filename {
+      font-size: 10.5px;
+      color: #c9d1d9;
+      font-weight: 700;
+      margin-left: 4px;
+      letter-spacing: 0.2px;
+    }
+    .py-run-btn {
+      background: linear-gradient(135deg, #2ea043, #238636);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-family: var(--font-main);
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 3px 10px rgba(46, 160, 67, 0.35);
+      transition: transform 0.15s ease, filter 0.15s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .py-run-btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+    .py-run-btn:active { transform: scale(0.95); }
+    .py-run-btn:disabled { opacity: 0.7; cursor: wait; transform: none; }
+
+    .py-code {
+      background: #0d1117;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: clamp(9.8px, 2.7vw, 11px);
+      line-height: 1.48;
+      color: #e6edf3;
+      overflow-x: auto;
+      white-space: pre;
+    }
+    .py-c { color: #8b949e; font-style: italic; }
+    .py-k { color: #ff7b72; font-weight: 700; }
+    .py-f { color: #d2a8ff; }
+    .py-s { color: #a5d6ff; }
+    .py-n { color: #79c0ff; }
+    .py-v { color: #ffa657; }
+
+    .py-terminal {
+      display: none;
+      margin-top: 8px;
+      background: #090c10;
+      border: 1px solid rgba(255, 143, 163, 0.35);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: clamp(9.5px, 2.6vw, 10.5px);
+      line-height: 1.45;
+      color: #d2f8d2;
+    }
+    .py-terminal.active { display: block; }
+    .py-term-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 9px;
+      color: #ff8fa3;
+      font-weight: 700;
+      margin-bottom: 5px;
+      padding-bottom: 4px;
+      border-bottom: 1px dashed rgba(255,255,255,0.12);
+    }
+    .py-term-log {
+      max-height: 120px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .py-loop-badge {
+      display: inline-block;
+      background: rgba(255, 143, 163, 0.16);
+      border: 1px solid rgba(255, 143, 163, 0.4);
+      color: #ffb3c1;
+      border-radius: 6px;
+      padding: 2px 6px;
+      margin: 3px 0;
+      font-size: 9.5px;
+      font-weight: 700;
     }
 
     /* ── Slide 6: Voucher ── */
@@ -2509,7 +2622,7 @@
        INTRO BUTTON (center screen)
        ═══════════════════════════════ -->
   <div id="introContainer">
-    <h1 id="introHeader">Happy Birthday Rena 22th</h1>
+    <h1 id="introHeader">Maafkan Saya Yaa Renata Nirmala!</h1>
     <div class="lovein-wrap">
       <div class="pulse-ring"></div>
       <div class="pulse-ring"></div>
@@ -2525,7 +2638,7 @@
         </div>
       </div>
     </div>
-    <p id="introLabel">Ketuk untuk buka pesan</p>
+    <p id="introLabel">penceten iki renata nirmala!</p>
   </div>
 
   <!-- Passcode Screen (3 Simple Math Questions) -->
@@ -2563,7 +2676,7 @@
     <!-- Sticker & Interactive Mascot -->
     <div class="sticker-wrap" id="stickerWrap" onclick="tepukBeruang(event)" title="pencet beruang gemoy ini!">
       <div class="bear-bubble" id="bearBubble">
-        <span id="bubbleText">Happy 22nd Birthday Rena!</span>
+        <span id="bubbleText">Maafkan saya yaa Renata Nirmala!</span>
 </div>
       <img src="peachhello.gif"   id="fotostiker"  alt=""/>
       <img src="bwa.gif"  id="fotostiker1" alt=""/>
@@ -2615,33 +2728,42 @@
               <div class="env-label"> pencet amplopnya Rena</div>
 </div>
 
-            <!-- Kertas Resep (muncul langsung di depan amplop) -->
-            <div class="prescription-paper" id="prescriptionPaper" onclick="toggleRxZoom(event)" title="Ketuk untuk zoom / perkecil kartu">
-              <div class="rx-header">
-                <div>
-                  <div class="rx-title-text">KARTU HARAPAN ULANG TAHUN</div>
-                  <div class="rx-clinic">Edisi Spesial Ulang Tahun Ke-22! Sweet 22ND</div>
+            <!-- Kartu Python Interaktif (muncul langsung di depan amplop) -->
+            <div class="prescription-paper" id="prescriptionPaper" onclick="toggleRxZoom(event)" title="Ketuk kartu untuk zoom / perkecil">
+              <div class="py-topbar">
+                <div class="py-dots">
+                  <span class="py-dot r"></span>
+                  <span class="py-dot y"></span>
+                  <span class="py-dot g"></span>
+                  <span class="py-filename">ultah_rena_22.py</span>
                 </div>
-                <div class="rx-stamp-valid">HAPPY 22ND</div>
+                <button type="button" class="py-run-btn" id="pyRunBtn" onclick="runPythonWish(event)">▶ Run</button>
               </div>
-              <div class="rx-symbol">R/</div>
-              <div class="rx-body">
-                <div class="rx-item"><b>Kesehatan &amp; Kebahagiaan</b> — seumur hidup.</div>
-                <div class="rx-item"><b>Kelancaran Studi &amp; Target</b> — (semoga lancar sampai seterusnya).</div>
-                <div class="rx-item"><b>Ketenangan &amp; Semangat</b> — istirahat saat merasa lelah.</div>
-                <div class="rx-item"><b>Hal-Hal Baik</b> — selalu buat km Rena.</div>
-                <div class="rx-highlight-wish">Semangat kamu ujian praktikum Rabu yaa! You are doing great!</div>
-              </div>
-              <div class="rx-footer">
-                <div class="rx-footer-row">
-                  <span class="rx-side-effect">*Efek samping: Bahagia di umur ke-22</span>
-                  <span class="rx-patient">Pro: Rena</span>
+
+              <div class="py-code"><span class="py-c"># Program QC &amp; Optimasi Ultah ke-22 (Teknik Industri)</span>
+<span class="py-f">print</span>(<span class="py-s">"Hii Renaa! Happy 22nd Birthday! 🎉"</span>)
+
+<span class="py-c"># Looping minta maaf telat ngucapin (Zero Defect Effort)</span>
+<span class="py-k">for</span> <span class="py-v">i</span> <span class="py-k">in</span> <span class="py-f">range</span>(<span class="py-n">1</span>, <span class="py-n">1001</span>):
+    <span class="py-f">print</span>(<span class="py-s">f"[{i}/1000] Maaf telat ngucapinnya ya Rena 🙏"</span>)
+
+<span class="py-v">target_22</span> = {
+    <span class="py-s">"kebahagiaan"</span>: <span class="py-s">"Maximize (100% On-Spec)"</span>,
+    <span class="py-s">"begadang"</span>:    <span class="py-s">"Minimize (Zero Bottleneck)"</span>,
+    <span class="py-s">"kesehatan"</span>:   <span class="py-s">"Preventive Maintenance"</span>,
+    <span class="py-s">"ujian_rabu"</span>:  <span class="py-s">"Optimal &amp; nilai tertinggi! 💯"</span>
+}
+<span class="py-k">if</span> <span class="py-v">rena</span>.capek: <span class="py-v">rena</span>.istirahat()</div>
+
+              <div class="py-terminal" id="pyTerminal" onclick="event.stopPropagation()">
+                <div class="py-term-head">
+                  <span>TERMINAL OUTPUT — python3 ultah_rena_22.py</span>
+                  <span id="pyLoopCounter">Idle</span>
                 </div>
-                <div class="rx-signature">
-                  <span>Selamat Ulang Tahun ke-22, Rena</span>
-                </div>
+                <div class="py-term-log" id="pyTermLog"></div>
               </div>
-              <div class="rx-zoom-hint">Ketuk kartu untuk zoom</div>
+
+              <div class="rx-zoom-hint">Pencet ▶ Run untuk jalankan kode • Ketuk kartu untuk zoom</div>
             </div>
 
 </div>
@@ -3371,7 +3493,7 @@
         };
         TypingController.fastFinishFn = finishAll;
 
-        typeRomanticString(titleEl,"Itu resep buat kamu di tahun 22 ini HAHAHA", 42, () => {
+        typeRomanticString(titleEl,"Itu codingan Python buat kamu di tahun 22 ini HAHAHA", 42, () => {
           TypingController.fastFinishFn = finishAll;
           typeRomanticString(textEl,"Siap lihat kejutan ulang tahun terakhir buat kamu?", 36, () => {
             resetPilihanButtons(false);
@@ -3552,7 +3674,7 @@
     const waxSealEl = document.getElementById("waxSeal");
     if (waxSealEl) waxSealEl.addEventListener("click", bukaAmplop);
 
-    /* ── Zoom Interaktif Kertas Resep ── */
+    /* ── Zoom Interaktif Kartu Python ── */
     function toggleRxZoom(e) {
       if (e) e.stopPropagation();
       const paper = document.getElementById("prescriptionPaper");
@@ -3568,6 +3690,62 @@
           hintBadge.style.pointerEvents ="auto";
         }
       }
+    }
+
+    let pyRunTimer = null;
+    function runPythonWish(e) {
+      if (e) e.stopPropagation();
+      const btn = document.getElementById("pyRunBtn");
+      const term = document.getElementById("pyTerminal");
+      const log = document.getElementById("pyTermLog");
+      const counter = document.getElementById("pyLoopCounter");
+      const paper = document.getElementById("prescriptionPaper");
+      if (!btn || !term || !log || !counter) return;
+
+      if (pyRunTimer) {
+        clearInterval(pyRunTimer);
+        pyRunTimer = null;
+      }
+
+      term.classList.add("active");
+      btn.disabled = true;
+      btn.textContent = "⏳ Running...";
+      counter.textContent = "Running...";
+      log.innerHTML = "<div>&gt;&gt;&gt; Hii Renaa! Happy 22nd Birthday! 🎉</div>";
+
+      const loopLine = document.createElement("div");
+      loopLine.className = "py-loop-badge";
+      loopLine.textContent = "[1/1000] Maaf telat ngucapinnya ya Rena 🙏";
+      log.appendChild(loopLine);
+
+      let step = 1;
+      pyRunTimer = setInterval(() => {
+        step += 27;
+        if (step >= 1000) {
+          step = 1000;
+          clearInterval(pyRunTimer);
+          pyRunTimer = null;
+          loopLine.textContent = "[1000/1000] Maaf telat ngucapinnya ya Rena 🙏 (100% Zero Defect!)";
+          counter.textContent = "Exit 0 ✓";
+
+          const summary = document.createElement("div");
+          summary.style.marginTop = "4px";
+          summary.innerHTML =
+            "<div>[QC] Kebahagiaan : Maximize (100% On-Spec)</div>" +
+            "<div>[OR] Begadang    : Minimize (Zero Bottleneck)</div>" +
+            "<div>[IE] Kesehatan   : Jangan lupa istirahat ya!</div>" +
+            "<div style='color:#ffb3c1;font-weight:700;'>[OK] Ujian Rabu  : Semangat praktikumnya, pasti nilai tertinggi! 💯</div>";
+          log.appendChild(summary);
+          log.scrollTop = log.scrollHeight;
+          if (paper) paper.scrollTop = paper.scrollHeight;
+
+          btn.disabled = false;
+          btn.textContent = "↻ Run Lagi";
+          return;
+        }
+        loopLine.textContent = `[${step}/1000] Maaf telat ngucapinnya ya Rena 🙏`;
+        counter.textContent = `${Math.round((step / 1000) * 100)}%`;
+      }, 35);
     }
 
     /* ═══════════════════════════════════════════
