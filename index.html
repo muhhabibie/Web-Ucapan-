@@ -1351,6 +1351,30 @@
     @keyframes pyLineIn {
       to { opacity: 1; transform: translateY(0); }
     }
+    .py-patience-toast {
+      position: sticky;
+      bottom: 8px;
+      margin: 6px auto 0;
+      width: fit-content;
+      max-width: 92%;
+      padding: 5px 11px;
+      border-radius: 99px;
+      background: rgba(38, 35, 58, 0.96);
+      border: 1px solid rgba(235, 188, 186, 0.55);
+      color: #ebbcba;
+      font-family: var(--font-main);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-align: center;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+      z-index: 40;
+      pointer-events: none;
+      animation: pyToastPop 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes pyToastPop {
+      from { opacity: 0; transform: translateY(6px) scale(0.95); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
     .py-term-head {
       display: flex;
       justify-content: space-between;
@@ -4039,13 +4063,42 @@
       nextTick();
     }
 
+    let pyPatienceTimeout = null;
+    function showPyPatienceMsg() {
+      const paper = document.getElementById("prescriptionPaper");
+      if (paper) {
+        let toast = document.getElementById("pyPatienceToast");
+        if (!toast) {
+          toast = document.createElement("div");
+          toast.id = "pyPatienceToast";
+          toast.className = "py-patience-toast";
+          paper.appendChild(toast);
+        }
+        toast.textContent = "Sabaran doong Rena, bikin animasinya susah 😅";
+        toast.style.display = "block";
+        clearTimeout(pyPatienceTimeout);
+        pyPatienceTimeout = setTimeout(() => {
+          if (toast) toast.style.display = "none";
+        }, 2200);
+      }
+
+      const speechBubble = document.getElementById("bearBubble");
+      const bubbleText = document.getElementById("bubbleText");
+      if (speechBubble && bubbleText) {
+        bubbleText.textContent = "Sabaran doong Rena, bikin animasinya susah!";
+        speechBubble.classList.add("show");
+        clearTimeout(bubbleTimeout);
+        bubbleTimeout = setTimeout(() => speechBubble.classList.remove("show"), 2400);
+      }
+    }
+
     /* ── Zoom Interaktif Kartu Python ── */
     function toggleRxZoom(e) {
       if (e) e.stopPropagation();
       const paper = document.getElementById("prescriptionPaper");
       if (!paper || !paper.classList.contains("open")) return;
       if (!pyTypingDone) {
-        finishPythonTyping();
+        showPyPatienceMsg();
         return;
       }
       paper.classList.toggle("zoomed");
@@ -4064,7 +4117,10 @@
     let pyRunTimer = null;
     function runPythonWish(e) {
       if (e) e.stopPropagation();
-      if (!pyTypingDone) finishPythonTyping();
+      if (!pyTypingDone) {
+        showPyPatienceMsg();
+        return;
+      }
 
       const btn = document.getElementById("pyRunBtn");
       const term = document.getElementById("pyTerminal");
